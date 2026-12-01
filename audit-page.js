@@ -242,7 +242,7 @@
       '<p class="say">One study a month by email: what a cost or a habit does to results, measured, and news on Abaco tools. Free; unsubscribe in one click.</p>' +
       '<form class="sub" data-mock="hook-status" novalidate><label class="sr" for="hook-email">Email</label><input id="hook-email" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn fill" type="submit" data-cta="newsletter">Send it</button></form>' +
       '<p class="status" id="hook-status" aria-live="polite"></p>' +
-      '<div class="acts">' + cta + '<a class="btn ghost" data-cta="share" target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + encodeURIComponent('Hyperliquid Account Audit: fees, funding, maker or taker, drawdowns, month by month. Free, in the browser, by @AbacoLab') + '&url=' + encodeURIComponent('https://abaco.phisys.app/hyperliquid-audit.html') + '">Share on X</a></div></section>';
+      '<div class="acts"><a class="btn fill" href="pricing.html#beta" data-cta="beta">Try Phisys free</a>' + cta + '<a class="btn ghost" data-cta="share" target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + encodeURIComponent('Hyperliquid Account Audit: fees, funding, maker or taker, drawdowns, month by month. Free, in the browser, by @AbacoLab') + '&url=' + encodeURIComponent('https://abaco.phisys.app/hyperliquid-audit.html') + '">Share on X</a></div></section>';
   }
 
   /* ---------- running ---------- */
@@ -280,6 +280,8 @@
   out.addEventListener('click', function (e) { var t = e.target.closest('[data-cta]'); if (t && t.tagName === 'A') track('audit_cta', { to: t.getAttribute('data-cta') }); });
   // the newsletter form inside the report arrives after site.js has wired the others
   // the newsletter form inside the report arrives after site.js has wired the others
+  // the example under the form: fill the address and run it
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-example]'); if (!b) return; input.value = b.getAttribute('data-example'); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', {cancelable: true})); });
   out.addEventListener('submit', function (e) {
     var f = e.target; if (!f.matches('form[data-mock]')) return;
     e.preventDefault();
