@@ -1008,3 +1008,17 @@ html{scroll-padding-top:96px}
 .sitem .where small{font:400 12.5px/1.2 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 .sitem .where .notyet{color:var(--muted)}
 .sitem.next{background:transparent}
+
+/* HL Audit, the frame around the component phisys.app serves (2 December 2026, task `hl-account-tool`): Phisys's colour
+   tokens (abaco.css, dark) on the component's host only, and a short head so the account's first screen sits in the window */
+.hla-host{--text:#ece8df;--text-2:#a8abb2;--text-3:#8d9099;--line:#33363e;--line-strong:#4a4f5a;--surface:#1b1d22;--raised:#2a2d34;
+  --deep:#17191d;--ground:#0e0f12;--panel:#22252b;--copper:#e07c4e;--up:#a5d6a7;--down:#b87878;--zero:#2a2d34;
+  --up-1:#41513f;--up-2:#556a52;--up-3:#728e6f;--up-4:#90b18c;--up-5:#a5d6a7;--down-1:#4d3030;--down-2:#613e3e;--down-3:#774c4c;--down-4:#8b5959;--down-5:#b87878;
+  --text-rgb:236,232,223;--up-rgb:165,214,167;--down-rgb:184,120,120;--copper-rgb:224,124,78;min-height:420px;color:var(--text)}
+.audit-hero{padding-block:clamp(20px,3vw,36px) 0}
+.audit-hero .copy{gap:12px;max-width:none}
+.audit-hero h1{font-size:clamp(36px,4.4vw,56px)}
+.audit-hero .lede{font-size:17px;max-width:60em}
+.audit-hero .audit-form{max-width:640px}
+.audit-hero + .sec.first{padding-top:18px}
+
