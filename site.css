@@ -992,7 +992,8 @@ html{scroll-padding-top:96px}
 .sitem .where{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:62px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
 .sitem .sbody > p:last-of-type{margin-bottom:14px}
 .sitem .where a,.sitem .where .notyet{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font:600 15px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--fg);text-decoration:none}
-.sitem .where a .ic{width:15px;height:15px;color:var(--cu);align-self:center}
+.sitem .where a .tri{width:11px;height:11px;color:var(--cu);align-self:center;flex:none}
+.sitem .where a:hover .tri{transform:translateX(2px)}
 .sitem .where a:hover{color:var(--cu)}
 .sitem .where small{font:400 12.5px/1.2 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 .sitem .where .notyet{color:var(--muted)}
