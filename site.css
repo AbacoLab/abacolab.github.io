@@ -976,6 +976,10 @@ html{scroll-padding-top:96px}
    scripts). The picture is the script's own on TradingView; a script still to come shows the abacus of the home page,
    drawn for it, with «coming soon» on it. */
 .sgroup + .sgroup{padding-top:0}
+.phero .boosts{margin:14px 0 0;font:500 13px/1.4 var(--mono);letter-spacing:.04em}
+.phero .boosts a{color:var(--muted);text-decoration:none}
+.phero .boosts a:hover{color:var(--fg)}
+.phero .boosts b{color:var(--cu);font-weight:600}
 .slist{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 @media (min-width:900px){.slist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sitem{display:grid;grid-template-rows:auto 1fr;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}

@@ -19,8 +19,8 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="abaco-mark-small.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="site.css?v=202612021030">
-<script src="site.js?v=202612021030" defer></script>
+<link rel="stylesheet" href="site.css?v=202612021200">
+<script src="site.js?v=202612021200" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="2d7db150-33e6-42af-9956-b3b92285aff9" data-domains="abaco.phisys.app"></script>
 </head>
 <body>
@@ -50,6 +50,7 @@
   <div class="copy wide">
     <p class="eyebrow"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg>scripts</p>
     <h1>Scripts for your charts</h1>
+    <p class="boosts" hidden><a href="https://www.tradingview.com/u/AbacoLab/#published-scripts" target="_blank" rel="noopener" data-umami-event="scripts-boosts"><b></b> boosts on TradingView</a></p>
     <p class="lede">Indicators, signals, screeners and strategies, on TradingView and on OpenMarket.</p>
     <p class="small">Open source: the code is public. Free: protected, the code stays ours. <a href="#scripts">Invite-only</a>: free with sign-up until 31 January.</p>
   </div>
@@ -79,6 +80,6 @@
     <div class="foot-sub"><h4>Monthly report</h4><form class="sub" data-mock="foot-status" novalidate><label class="sr" for="foot-email">Email</label><input id="foot-email" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="submit">Send it</button></form><p class="status" id="foot-status" aria-live="polite">Studies and news on Abaco tools.<br>Unsubscribe in one click.</p></div>
   </div>
 </footer>
-<script>document.querySelectorAll('.sshot.two').forEach(function(f){var b=f.querySelectorAll('.sswitch button');b.forEach(function(x,i){x.addEventListener('click',function(){f.classList.toggle('alt-on',i===1);b.forEach(function(y,j){y.setAttribute('aria-pressed',String(i===j))})})})})</script>
+<script>document.querySelectorAll('.sshot.two').forEach(function(f){var b=f.querySelectorAll('.sswitch button');b.forEach(function(x,i){x.addEventListener('click',function(){f.classList.toggle('alt-on',i===1);b.forEach(function(y,j){y.setAttribute('aria-pressed',String(i===j))})})})})</script><script>fetch('https://phisys.app/tv/boosts.json').then(function(r){return r.json()}).then(function(j){if(!(j&&j.boosts>0))return;var p=document.querySelector('.boosts');p.querySelector('b').textContent=j.boosts.toLocaleString('en-US');p.hidden=false}).catch(function(){})</script>
 </body>
 </html>
