@@ -982,14 +982,16 @@ html{scroll-padding-top:96px}
 .sshot{position:relative;margin:0;aspect-ratio:16/9;background:#131316;border-bottom:1px solid var(--line);overflow:hidden}
 .sshot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .sshot.fit img{object-fit:contain}
-.sshot.next figcaption{position:absolute;inset:0;display:grid;place-items:center}
-.sshot.next figcaption span{font:600 14px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--fg);background:rgba(23,25,29,.82);border:1px solid var(--cu-line);border-radius:999px;padding:10px 18px}
-.sbody{display:grid;gap:8px;align-content:start;padding:clamp(20px,2.6vw,30px)}
+.sshot.next figcaption,.sshot figcaption.corner{position:absolute;inset:0;display:grid;place-items:center}
+.sshot figcaption.corner{inset:auto;top:14px;left:14px;place-items:start}
+.sshot.next figcaption span,.sshot figcaption.corner span{font:600 14px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--fg);background:rgba(23,25,29,.82);border:1px solid var(--cu-line);border-radius:999px;padding:10px 18px}
+.sbody{display:flex;flex-direction:column;gap:8px;padding:clamp(20px,2.6vw,30px)}
 .sitem h3{font-size:var(--t-h3)}
 .sitem .kw{font:500 12.5px/1.45 var(--mono);letter-spacing:.03em;color:var(--muted)}
 .sbody > p:not(.kw){color:var(--muted);font-size:16px;max-width:none}
-.sitem .where{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}
-.sitem .where a,.sitem .where .notyet{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font:600 15px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--fg);text-decoration:none}
+.sitem .where{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:62px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.sitem .sbody > p:last-of-type{margin-bottom:14px}
+.sitem .where a,.sitem .where .notyet{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font:600 15px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--fg);text-decoration:none}
 .sitem .where a .ic{width:15px;height:15px;color:var(--cu);align-self:center}
 .sitem .where a:hover{color:var(--cu)}
 .sitem .where small{font:400 12.5px/1.2 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
