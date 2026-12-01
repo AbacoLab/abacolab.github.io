@@ -23,3 +23,21 @@
 @media (max-width:520px){.top .logo svg{height:30px}.top .nav .sep.bar{margin-inline:7px}}
 @media (max-width:400px){.top .nav{font-size:12.5px;letter-spacing:.05em}.top .nav .sep.bar{margin-inline:5px}}
 .top{margin-bottom:clamp(28px,5vw,56px)}
+
+/* v4: the site's header on the pages that load only this file (the hidden pages), standing on its own (1 December 2026) */
+.v4top.solo{--bg:#16181c;--fg:#ece8df;--muted:#9a9ea7;--cu:#e07c4e;--line:#2b2e35;--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  position:sticky;top:0;z-index:50;margin:0 calc(50% - 50vw);width:100vw;box-sizing:border-box;background:rgba(22,24,28,.78);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);font-family:var(--sans);letter-spacing:-.005em}
+.v4top.solo *{box-sizing:border-box}
+.v4top.solo .wrap{width:100%;max-width:1360px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.v4top.solo .row{display:flex;align-items:center;gap:24px;height:64px}
+.v4top.solo .logo{display:block;line-height:0}
+.v4top.solo .logo svg{height:28px;width:auto;display:block}
+.v4top.solo .v4nav{display:flex;gap:4px;margin-left:24px;font-size:15px;font-weight:500}
+.v4top.solo .v4nav a{white-space:nowrap;padding:8px 12px;border-radius:8px;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.v4top.solo .v4nav a:hover{color:var(--fg);background:rgba(255,255,255,.04)}
+.v4top.solo .v4nav .audit i{width:6px;height:6px;border-radius:50%;background:#5fd4c4;box-shadow:0 0 0 3px rgba(95,212,196,.15)}
+.v4top.solo .v4act{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:500}
+.v4top.solo .v4act .login{padding:8px 12px;color:var(--muted);text-decoration:none}
+.v4top.solo .pill{padding:9px 16px;border-radius:999px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:600}
+@media (max-width:820px){.v4top.solo .row{flex-wrap:wrap;height:auto;padding-block:12px 4px;gap:4px 16px}.v4top.solo .v4nav{order:3;width:100%;margin:0 -12px;overflow-x:auto}.v4top.solo .v4act .login{display:none}}
+@media (max-width:820px){.v4top.solo .v4nav{margin:0 -8px;gap:0}.v4top.solo .v4nav a{padding:8px 7px;font-size:14px}}
