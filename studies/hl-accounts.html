@@ -20,8 +20,8 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../abaco-mark-small.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fonts.css">
-<link rel="stylesheet" href="../site.css?v=202612011900">
-<script src="../site.js?v=202612011900" defer></script>
+<link rel="stylesheet" href="../site.css?v=202612021300">
+<script src="../site.js?v=202612021300" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="2d7db150-33e6-42af-9956-b3b92285aff9" data-domains="abaco.phisys.app"></script>
 <style>
   .study { max-width: 980px; font-weight: 300; padding-top: clamp(40px, 7vw, 96px); }
@@ -119,7 +119,7 @@
   <g fill="#ece8df"><path transform="translate(102.440,45.200) scale(0.06000,-0.06000)" d="M162 230Q162 269 180.0 299.0Q198 329 228.5 346.5Q259 364 296 364Q324 364 352.0 355.0Q380 346 403.5 329.5Q427 313 439 291V424Q415 445 376.5 457.5Q338 470 287 470Q214 470 155.5 440.0Q97 410 63.5 356.0Q30 302 30 230Q30 159 63.5 104.5Q97 50 155.5 20.0Q214 -10 287 -10Q338 -10 376.5 2.5Q415 15 439 37V170Q427 148 404.5 131.5Q382 115 354.0 105.5Q326 96 296 96Q259 96 228.5 113.0Q198 130 180.0 160.0Q162 190 162 230Z"/></g>
   <g fill="#e07c4e"><path transform="translate(132.380,45.200) scale(0.06000,-0.06000)" d="M33 230Q33 159 66.5 104.5Q100 50 157.5 20.0Q215 -10 288 -10Q361 -10 418.5 20.0Q476 50 509.5 104.5Q543 159 543 230Q543 302 509.5 356.0Q476 410 418.5 440.0Q361 470 288 470Q215 470 157.5 440.0Q100 410 66.5 356.0Q33 302 33 230ZM165 230Q165 269 181.5 299.0Q198 329 226.0 345.0Q254 361 288 361Q322 361 350.0 345.0Q378 329 394.5 299.0Q411 269 411 230Q411 191 394.5 161.5Q378 132 350.0 115.5Q322 99 288 99Q254 99 226.0 115.5Q198 132 181.5 161.5Q165 191 165 230Z"/></g>
 </g>
-</svg></a><a class="hdr-cta" href="../hyperliquid-audit.html"><span class="dot" aria-hidden="true"></span>HL Audit</a><nav class="nav" aria-label="Main"><a href="../phisys.html">phisys</a><span class="sep bar" aria-hidden="true"></span><a href="../scripts.html">scripts</a><span class="sep bar" aria-hidden="true"></span><a href="../studies.html" aria-current="page">studies</a><span class="sep bar" aria-hidden="true"></span><a href="../pricing.html">pricing</a></nav><a class="hdr-app" href="https://phisys.app/">Open Phisys</a></header>
+</svg></a><a class="hdr-cta" href="../hyperliquid-audit.html"><span class="dot" aria-hidden="true"></span>HL Audit</a><nav class="nav" aria-label="Main"><a href="../phisys.html">phisys</a><span class="sep bar" aria-hidden="true"></span><a href="../scripts.html">scripts</a><span class="sep bar" aria-hidden="true"></span><a href="../studies.html" aria-current="page">studies</a><span class="sep bar" aria-hidden="true"></span><a href="../pricing.html">pricing</a><span class="sep bar" aria-hidden="true"></span><a class="nav-login" href="https://phisys.app/" title="Phisys, for who has a licence">log in</a></nav><a class="hdr-app" href="../pricing.html#beta" data-umami-event="header-try-free">Try free</a></header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.6 6.6L12 13l8.4-6.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="13" r="1.7" fill="#e07c4e"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3.5h8.5L18 7v13.5H6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 11h6M9 14.5h6M9 18h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="18" r="1.5" fill="#e07c4e"/></symbol></defs></svg>
 <main id="main">
 <div class="wrap study">
@@ -298,14 +298,18 @@
         <h2 id="report-h">Monthly report, by email</h2>
         <p class="say">Studies, once a month, at no cost.</p>
         <p class="say">Next, in January<br><strong>The edge of systems over human error</strong></p>
-        <form class="sub" data-mock="notes-status" novalidate><label class="sr" for="notes-email">Email</label><input id="notes-email" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn fill" type="submit">Send it</button></form>
-        <p class="status" id="notes-status" aria-live="polite">Studies and news on Abaco tools. Unsubscribe in one click.</p>
+        <form class="sub" data-mock="notes-status" novalidate><label class="sr" for="notes-email">Email</label><input id="notes-email" type="email" placeholder="you@example.com" autocomplete="email"><label class="sr" for="notes-tv">TradingView username</label><input id="notes-tv" name="tv" type="text" placeholder="TradingView username, optional" autocomplete="off"><button class="btn fill" type="submit">Send it</button></form>
+        <p class="status" id="notes-status" aria-live="polite">With your TradingView username, our invite-only scripts come too, free until 31 January. Unsubscribe in one click.</p>
       </div>
     </article>
   </div>
 </section>
 </main>
 <footer>
+  <div class="wrap beta-band" aria-labelledby="bb-h">
+    <div class="bb-copy"><p class="eyebrow">beta · free</p><h2 id="bb-h">Try Phisys free for three months</h2><p>Adept, in your browser: draw the trade, prove the rule on what came after, let it run from your own account. No card. <span class="bb-left" data-seats-left>A few places left</span>.</p></div>
+    <a class="btn fill" href="../pricing.html#beta" data-umami-event="band-try-free">Get my free licence <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M14 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
   <div class="wrap foot">
     <div class="mark"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="f-fg" cx="25.06" cy="92.50" r="7.14"/><circle class="f-fg" cx="38.45" cy="105.87" r="8.71"/><circle class="f-fg" cx="60.88" cy="105.37" r="10.63"/><circle class="f-cu" cx="81.51" cy="88.51" r="12.97"/><circle class="f-cu" cx="86.26" cy="57.23" r="15.82"/><circle class="f-cu" cx="68.89" cy="23.30" r="19.30"/></svg><p>© 2026 Abaco. Nothing on this site is investment advice. We do not give signals or manage money; we publish measurements and tools. <a href="../legal.html">Legal</a></p></div>
     <div class="links"><h4>Out there</h4><a href="https://x.com/AbacoLab" target="_blank" rel="noopener">X</a> · <a href="https://www.tradingview.com/u/AbacoLab/" target="_blank" rel="noopener">TradingView</a> · <a href="https://registry.openmarket.xyz/@abacolab" target="_blank" rel="noopener">OpenMarket</a> · <a href="https://discord.gg/ZhKZRpw6qC" target="_blank" rel="noopener" data-umami-event="discord-footer">Discord</a></div>

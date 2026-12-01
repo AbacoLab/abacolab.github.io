@@ -251,6 +251,13 @@
             }).catch(function () { say('It did not go through. Try again in a minute.', 'miss'); });
           return;
         }
+        // One free sign-up (1 December 2026): the report's form with a TradingView username joins Novice, with its invite-only scripts
+        var tvName = f.querySelector('input[name="tv"]');
+        if (tvName && tvName.value.trim()) {
+          subscribe(input, s, f.id || f.getAttribute('data-mock'), { TV_USERNAME: tvName.value.trim() },
+            'Almost there: check your inbox and click the link to confirm. Access to the invite-only scripts follows for ' + tvName.value.trim() + '.', NOVICE);
+          return;
+        }
         subscribe(input, s, f.id || f.getAttribute('data-mock'));
       });
     });
@@ -308,6 +315,15 @@
       run();
     }
 
+    // The places left, wherever a page invites to the beta (the header's band, the home, Phisys): «26 of 30 places left»
+    var lefts = document.querySelectorAll('[data-seats-left]');
+    if (lefts.length) {
+      fetch('https://phisys.app/beta/seats').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || typeof j.taken !== 'number') return;
+        var total = j.max || 30, left = Math.max(0, total - j.taken);
+        lefts.forEach(function (n) { n.textContent = (left > 0 && !j.full) ? left + ' of ' + total + ' places left' : 'the beta is full'; });
+      }).catch(function () { /* the words already there stay */ });
+    }
     // The beta's places: phisys.app counts the beta licences (/beta/seats → {taken, total}). The page's own count if it is silent.
     var seats = document.querySelector('.seats');
     if (seats) {

@@ -1008,3 +1008,28 @@ html{scroll-padding-top:96px}
 .sitem .where small{font:400 12.5px/1.2 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 .sitem .where .notyet{color:var(--muted)}
 .sitem.next{background:transparent}
+
+/* ── the conversion pass (1 December 2026): the way to the beta from every page ── */
+/* header: «log in» closes the menu, quieter than the sections */
+.nav .nav-login{color:var(--dim)}
+.nav .nav-login:hover{color:var(--fg)}
+/* home: what Phisys does, in one line, and the two ways on */
+.hero-under .pitch{flex:1 1 100%;display:flex;flex-direction:column;gap:18px;padding-top:6px}
+@media (min-width:900px){.hero-under > .pitch{grid-column:1 / -1}}
+.pitch .what{margin:0;font-size:var(--t-lede);line-height:1.5;color:var(--fg);max-width:62ch;text-wrap:pretty}
+.pitch .what b{font-weight:500;color:var(--cu)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.pitch .note,.hero-ctas .note{margin:0;font:400 var(--t-small)/1.4 var(--body);color:var(--dim)}
+/* phisys: the beta under the title */
+.hero-ctas{margin-top:26px;gap:14px 20px}
+/* the band at the top of the footer, on the pages where people decide */
+.beta-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding-block:40px;background:linear-gradient(var(--line),var(--line)) bottom center/calc(100% - 2 * var(--gut)) 1px no-repeat}
+.beta-band .bb-copy{flex:1 1 520px;min-width:0}
+.beta-band h2{margin:12px 0 10px;font:600 clamp(28px,3.4vw,40px)/1.05 var(--display);color:var(--fg)}
+.beta-band p:not(.eyebrow){margin:0;color:var(--muted);font-size:var(--t-body);line-height:1.55;max-width:62ch}
+.beta-band .bb-left{color:var(--cu);white-space:nowrap}
+.beta-band .btn{flex:none}
+/* pricing: a paid plan leads to the beta while it is not on sale */
+.tier .tier-soon{margin:10px 0 0;font:400 13.5px/1.45 var(--body);color:var(--dim);text-align:center}
+/* the report's form with the optional TradingView username */
+.hs-sub .sub input[name="tv"]{flex-basis:100%}
