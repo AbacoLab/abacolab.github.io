@@ -242,17 +242,18 @@
       '<p class="say">One study a month by email: what a cost or a habit does to results, measured, and news on Abaco tools. Free; unsubscribe in one click.</p>' +
       '<form class="sub" data-mock="hook-status" novalidate><label class="sr" for="hook-email">Email</label><input id="hook-email" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn fill" type="submit" data-cta="newsletter">Send it</button></form>' +
       '<p class="status" id="hook-status" aria-live="polite"></p>' +
-      '<div class="acts"><a class="btn fill" href="pricing.html#beta" data-cta="beta">Try Phisys free</a>' + cta + '<a class="btn ghost" data-cta="share" target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + encodeURIComponent('Hyperliquid Account Audit: fees, funding, maker or taker, drawdowns, month by month. Free, in the browser, by @AbacoLab') + '&url=' + encodeURIComponent('https://abaco.phisys.app/hyperliquid-audit.html') + '">Share on X</a></div></section>';
+      '<div class="acts">' + cta + '<a class="btn ghost" data-cta="share" target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + encodeURIComponent('Hyperliquid Account Audit: fees, funding, maker or taker, drawdowns, month by month. Free, in the browser, by @AbacoLab') + '&url=' + encodeURIComponent('https://abaco.phisys.app/hyperliquid-audit.html') + '">Share on X</a></div></section>';
   }
 
   /* ---------- running ---------- */
   function progress(p, text) { bar.style.width = Math.max(2, Math.min(100, p)) + '%'; bar.parentNode.hidden = p >= 100; if (text) step.textContent = text; }
 
-  async function go(addr) {
+  var EXAMPLE = '0xdfc24b077bc1425ad1dea75bcb6f8158e10df303';   // HLP, Hyperliquid's own vault: what the page shows on opening
+  async function go(addr, example) {
     var my = ++running;
     out.hidden = true; out.innerHTML = '';
     progress(2, 'Starting');
-    track('audit_run');
+    if (!example) track('audit_run');
     try {
       var r = await window.HLAudit.run(addr, function (x) { if (my === running) progress(x.pct, x.step); });
       if (my !== running) return;
@@ -262,7 +263,7 @@
       var b = await r.more(function (p) { if (my === running) progress(60 + p * 0.4, 'Refining: ' + Math.round(p) + '%'); });
       if (my !== running) return;
       render(b);
-      progress(100); step.textContent = 'Done. Read from Hyperliquid at ' + new Date().toUTCString().slice(17, 22) + ' UTC.';
+      progress(100); step.textContent = (example ? 'This is HLP, Hyperliquid’s own vault, as an example: paste any address above to read it. ' : '') + 'Read from Hyperliquid at ' + new Date().toUTCString().slice(17, 22) + ' UTC.';
     } catch (e) {
       if (my !== running) return;
       progress(100); step.textContent = 'Hyperliquid did not answer as expected (' + (e && e.message ? e.message : 'error') + '). Try again in a minute.';
@@ -280,8 +281,6 @@
   out.addEventListener('click', function (e) { var t = e.target.closest('[data-cta]'); if (t && t.tagName === 'A') track('audit_cta', { to: t.getAttribute('data-cta') }); });
   // the newsletter form inside the report arrives after site.js has wired the others
   // the newsletter form inside the report arrives after site.js has wired the others
-  // the example under the form: fill the address and run it
-  document.addEventListener('click', function (e) { var b = e.target.closest('[data-example]'); if (!b) return; input.value = b.getAttribute('data-example'); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', {cancelable: true})); });
   out.addEventListener('submit', function (e) {
     var f = e.target; if (!f.matches('form[data-mock]')) return;
     e.preventDefault();
@@ -290,4 +289,5 @@
 
   var q = new URLSearchParams(location.search).get('address');
   if (q && /^0x[0-9a-fA-F]{40}$/.test(q)) { input.value = q; go(q.toLowerCase()); }
+  else go(EXAMPLE, true);
 })();

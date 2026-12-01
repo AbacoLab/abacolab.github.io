@@ -252,3 +252,11 @@ body.v4:has(main form[data-mock="home-status"], main form[data-mock="notes-statu
 .v4main .door p.price{margin:0;font:600 26px/1.15 var(--sans);letter-spacing:-.03em;color:var(--fg);flex:none}
 .v4main .door{grid-template-rows:none}
 .v4main .door h3{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
+/* HL Audit in the menu: its light breathes, barely (2 December 2026) */
+@keyframes hlbreath{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(95,212,196,.16)}50%{opacity:.55;box-shadow:0 0 0 5px rgba(95,212,196,.04)}}
+.v4top .v4nav .audit i{animation:hlbreath 3.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.v4top .v4nav .audit i{animation:none}}
+/* home: the places left are a status; one way on under the doors */
+.v4main p.chip{margin:0;cursor:default}
+.v4main .plans-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--fg);font-weight:600;font-size:15px;text-decoration:none}
+.v4main .plans-link .ic{transition:transform .2s}.v4main .plans-link:hover .ic{transform:translateX(3px)}
