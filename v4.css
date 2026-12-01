@@ -243,3 +243,12 @@ body.v4:has(main form[data-mock="home-status"], main form[data-mock="notes-statu
 .v4 .st-next li{display:grid;gap:4px;padding:16px 18px;border:1px dashed var(--line);border-radius:14px}
 .v4 .st-next h4{margin:0;font-size:18px;letter-spacing:-.02em}
 .v4 .st-next p{margin:0;color:var(--muted);font-size:14.5px}
+/* the labels over the headings are gone (2 December 2026); their icons stay, alone, in copper */
+.v4 .eyebrow.ico{margin:0 0 2px;line-height:0}
+.v4 .eyebrow.ico .ic{width:22px;height:22px;color:var(--cu)}
+.v4 .eyebrow.ico .step{width:48px;height:12px}
+.v4 h3.pp-h{font-size:18px;margin-bottom:6px}
+.v4main .card .date{margin:0;font:500 13px/1.4 var(--mono2);color:var(--cu)}
+.v4main .door p.price{margin:0;font:600 26px/1.15 var(--sans);letter-spacing:-.03em;color:var(--fg);flex:none}
+.v4main .door{grid-template-rows:none}
+.v4main .door h3{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
