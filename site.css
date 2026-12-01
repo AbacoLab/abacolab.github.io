@@ -1033,3 +1033,80 @@ html{scroll-padding-top:96px}
 .tier .tier-soon{margin:10px 0 0;font:400 13.5px/1.45 var(--body);color:var(--dim);text-align:center}
 /* the report's form with the optional TradingView username */
 .hs-sub .sub input[name="tv"]{flex-basis:100%}
+
+
+/* scripts page: the suite folded, legend, groups (1 December 2026) */
+.slegend{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;font-size:15px}
+.slegend div{display:flex;gap:8px;align-items:baseline}
+.slegend dt{font:600 13px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--fg)}
+.slegend dt a{color:inherit}
+.slegend dd{margin:0;color:var(--muted)}
+.sjump{display:flex;flex-wrap:wrap;gap:8px}
+.sjump a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font:600 14px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--fg);text-decoration:none}
+.sjump a:hover{border-color:var(--cu);color:var(--cu)}
+.sjump span{color:var(--muted);font-weight:500}
+.slist.one{grid-template-columns:minmax(0,1fr) !important}
+@media (min-width:900px){.sitem.suite{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto}.sitem.suite > .sshot{align-self:stretch}}
+.levels{grid-column:1 / -1;margin:0 clamp(20px,2.6vw,30px);border-top:1px solid var(--line)}
+.levels summary{cursor:pointer;display:flex;justify-content:flex-start;align-items:center;gap:10px;padding:18px 0;font:600 15px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--cu);list-style:none}
+.levels summary::-webkit-details-marker{display:none}
+.levels summary::after{margin-left:auto}
+.levels summary .n{color:var(--muted);font-weight:500}
+.levels ul{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:40px}
+@media (min-width:900px){.levels ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.levels li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line);align-items:start}
+.levels li img{display:block;width:120px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:var(--deep)}
+.levels h4{margin:0;font:500 19px/1.2 var(--display)}
+.levels li p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.levels .where{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px 22px;min-height:0;margin-top:10px;padding-top:0;border-top:0}
+.levels .where a,.levels .where .notyet{display:inline-flex;align-items:baseline;gap:4px 8px;font:600 13.5px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--fg);text-decoration:none}
+.levels .where a .tri{width:10px;height:10px;color:var(--cu);align-self:center}
+.levels .where a:hover{color:var(--cu)}
+.levels .where small{font:400 12px/1.2 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
+@media (max-width:520px){.levels li{grid-template-columns:84px minmax(0,1fr);gap:12px}.levels li img{width:84px}}
+/* /scripts page */
+
+/* home around Phisys (1 December 2026) */
+.phx{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,48px);align-items:center;padding-block:clamp(32px,6vw,80px) clamp(16px,3vw,32px)}
+.phx-copy{display:grid;gap:20px;align-content:start;min-width:0}
+.phx h1{font-weight:500;line-height:.98;font-size:clamp(44px,7vw,84px);letter-spacing:0}
+.phx h1 span{display:block}
+.phx h1 .cu{color:var(--cu)}
+.phx .lede{max-width:34em;color:var(--muted)}
+.phx .note{margin:0;color:var(--muted);font-size:15px}
+.phx .sign{margin:6px 0 0;font:600 var(--t-label)/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.phx-shot{min-width:0}
+.phx-shot .bigshot{margin:0;box-shadow:0 30px 60px -32px rgba(0,0,0,.85)}
+.phx-shot .carousel figcaption{padding-top:48px;font-size:clamp(14px,1.4vw,17px)}
+@media (min-width:980px){.phx{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.free-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:720px){.free-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.free-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.free-card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.free-card .thumb{display:block;background:var(--deep)}
+.free-card .thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 0}
+.fc-body{display:grid;gap:12px;align-content:start;padding:clamp(20px,2.6vw,28px);flex:1}
+.fc-body .when{margin:0;font:600 var(--t-label)/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--cu)}
+.fc-body .boosts{color:var(--muted)}
+.fc-body .boosts b{color:var(--fg)}
+.fc-body h3{font-size:var(--t-h3)}
+.fc-body .say{color:var(--muted);margin:0}
+.fc-body .key{margin:0}
+.fc-body .more{align-self:end}
+.fc-body .links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.free-grid .hs-sub{margin:0}
+@media (min-width:720px) and (max-width:1039px){.free-grid .hs-sub{grid-column:1 / -1}}
+.steps-home{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:860px){.steps-home{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steps-home li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,32px);display:grid;gap:12px;align-content:start}
+.steps-home .n{font:500 40px/1 var(--display);color:var(--cu)}
+.steps-home h3{font-size:var(--t-h3)}
+.steps-home p{margin:0;color:var(--muted)}
+.doors{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:860px){.doors{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.door{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,32px);display:grid;gap:12px;align-content:start;grid-template-rows:auto auto 1fr auto}
+.door.on{border-color:var(--cu)}
+.door h3{font-size:var(--t-h3)}
+.door p{margin:0;color:var(--muted)}
+.door .btn{justify-self:start}
+/* /home around Phisys */

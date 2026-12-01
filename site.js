@@ -283,6 +283,16 @@
       });
     });
 
+  // Home and Scripts: the boosts of our scripts on TradingView, read once from phisys.app (vm/tv_boosts.py).
+  (function () {
+    var spots = document.querySelectorAll('[data-boosts]');
+    if (!spots.length || !window.fetch) return;
+    fetch('https://phisys.app/tv/boosts.json').then(function (r) { return r.json(); }).then(function (j) {
+      if (!(j && j.boosts > 0)) return;
+      spots.forEach(function (p) { var b = p.querySelector('b'); if (b) b.textContent = j.boosts.toLocaleString('en-US'); p.hidden = false; });
+    }).catch(function () {});
+  })();
+  // /boosts
     // Home: the Phisys carousel. One screen at a time, every 7 s; it rests while hovered, out of sight or when motion is reduced.
     var car = document.querySelector('.carousel');
     if (car) {
