@@ -248,12 +248,11 @@
   /* ---------- running ---------- */
   function progress(p, text) { bar.style.width = Math.max(2, Math.min(100, p)) + '%'; bar.parentNode.hidden = p >= 100; if (text) step.textContent = text; }
 
-  var EXAMPLE = '0xdfc24b077bc1425ad1dea75bcb6f8158e10df303';   // HLP, Hyperliquid's own vault: what the page shows on opening
-  async function go(addr, example) {
+  async function go(addr) {
     var my = ++running;
     out.hidden = true; out.innerHTML = '';
     progress(2, 'Starting');
-    if (!example) track('audit_run');
+    track('audit_run');
     try {
       var r = await window.HLAudit.run(addr, function (x) { if (my === running) progress(x.pct, x.step); });
       if (my !== running) return;
@@ -263,7 +262,7 @@
       var b = await r.more(function (p) { if (my === running) progress(60 + p * 0.4, 'Refining: ' + Math.round(p) + '%'); });
       if (my !== running) return;
       render(b);
-      progress(100); step.textContent = (example ? 'This is HLP, Hyperliquid’s own vault, as an example: paste any address above to read it. ' : '') + 'Read from Hyperliquid at ' + new Date().toUTCString().slice(17, 22) + ' UTC.';
+      progress(100); step.textContent = 'Done. Read from Hyperliquid at ' + new Date().toUTCString().slice(17, 22) + ' UTC.';
     } catch (e) {
       if (my !== running) return;
       progress(100); step.textContent = 'Hyperliquid did not answer as expected (' + (e && e.message ? e.message : 'error') + '). Try again in a minute.';
@@ -289,5 +288,4 @@
 
   var q = new URLSearchParams(location.search).get('address');
   if (q && /^0x[0-9a-fA-F]{40}$/.test(q)) { input.value = q; go(q.toLowerCase()); }
-  else go(EXAMPLE, true);
 })();
