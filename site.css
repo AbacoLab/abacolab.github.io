@@ -928,3 +928,41 @@ html.zoomed{overflow:hidden}
 .nextsteps p{color:var(--muted)}
 .nextsteps p.eyebrow{color:var(--cu)}
 .nextsteps a{color:var(--cu);text-decoration:none;border-bottom:1px solid var(--cu-line)}
+
+/* home: what is here, under the motto (1 December 2026) */
+.offer{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 30px;font-size:17px;line-height:1.35}
+.offer a{display:inline-flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;border-bottom:1px solid transparent}
+.offer a:hover{border-bottom-color:var(--cu-line)}
+.offer .ic{width:20px;height:20px;color:var(--cu);flex:none}
+@media (min-width:900px){.hero-under > .offer{grid-column:1 / -1}}
+/* home: the studies, the latest first, and the Monthly report beside them */
+.hs-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,36px);align-items:start}
+@media (min-width:960px){.hs-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.hs-list{display:grid;gap:22px;min-width:0}
+.hs-latest{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid;min-width:0}
+.hs-latest .thumb{display:block;aspect-ratio:16/9;background:var(--deep);border-bottom:1px solid var(--line)}
+.hs-latest .thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.hs-body{display:grid;gap:12px;padding:clamp(20px,2.6vw,30px);align-content:start}
+.hs-body .when{font:600 14px/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--cu)}
+.hs-body h3{font-size:clamp(22px,2.4vw,28px)}
+.hs-body h3 a{color:inherit;text-decoration:none}
+.hs-body h3 a:hover{color:var(--cu)}
+.hs-body .key{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;color:var(--muted)}
+.hs-body .say{color:var(--muted)}
+.hs-body .key span{font-size:var(--t-lede);line-height:1.3;color:var(--fg)}
+.hs-body .key b{font:600 clamp(44px,5vw,60px)/.9 var(--display);color:var(--cu)}
+.hs-more{border-top:0}
+.hs-more li{padding-block:4px 18px}
+.hs-sub{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,36px);display:grid;gap:14px;min-width:0}
+.hs-sub h3{font-size:clamp(24px,2.4vw,30px)}
+.hs-sub .say{color:var(--muted)}
+.hs-sub .say strong{color:var(--fg);font-weight:500}
+/* pricing: what the beta puts in your hands */
+.beta-get{display:grid;gap:14px;margin-top:clamp(20px,3vw,32px);padding-top:clamp(20px,3vw,32px);border-top:1px solid var(--line)}
+.beta-get h3{font-size:var(--t-h3)}
+.beta-shots{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:820px){.beta-shots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.beta-shots figure{margin:0;display:grid;gap:10px;align-content:start;min-width:0}
+.beta-shots img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border:1px solid var(--line);border-radius:12px;background:var(--deep)}
+.beta-shots figcaption{display:grid;gap:4px;font-size:15.5px;line-height:1.45;color:var(--muted)}
+.beta-shots figcaption b{color:var(--fg);font-weight:500}
