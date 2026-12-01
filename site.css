@@ -972,3 +972,18 @@ html.zoomed{overflow:hidden}
 .top{position:sticky;top:0;z-index:40;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);padding-block:14px 10px}
 html{scroll-padding-top:96px}
 @media (max-width:760px){html{scroll-padding-top:120px}}
+/* scripts.html: the scripts by kind, each with where it lives (1 December 2026, from the Numbers table of the scripts) */
+.sgroup + .sgroup{padding-top:0}
+.slist{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:900px){.slist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sitem{display:grid;gap:8px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.6vw,30px)}
+.sitem h3{font-size:var(--t-h3)}
+.sitem .kw{font:500 12.5px/1.45 var(--mono);letter-spacing:.03em;color:var(--muted)}
+.sitem > p:not(.kw){color:var(--muted);font-size:16px;max-width:none}
+.sitem .where{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}
+.sitem .where a,.sitem .where .notyet{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font:600 15px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--fg);text-decoration:none}
+.sitem .where a .ic{width:15px;height:15px;color:var(--cu);align-self:center}
+.sitem .where a:hover{color:var(--cu)}
+.sitem .where small{font:400 12.5px/1.2 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
+.sitem .where .notyet{color:var(--muted)}
+.sitem.next{background:transparent}
