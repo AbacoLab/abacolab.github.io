@@ -966,3 +966,9 @@ html.zoomed{overflow:hidden}
 .beta-shots img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border:1px solid var(--line);border-radius:12px;background:var(--deep)}
 .beta-shots figcaption{display:grid;gap:4px;font-size:15.5px;line-height:1.45;color:var(--muted)}
 .beta-shots figcaption b{color:var(--fg);font-weight:500}
+/* The header stays at the top of every page while it scrolls (1 December 2026, Gio: «il menu sempre in cima, su tutte le pagine»).
+   The bar is as wide as the column; the shadow and the clip paint the page's ground out to the edges, so the text that
+   scrolls under it never shows at the sides. Anchors land below it. */
+.top{position:sticky;top:0;z-index:40;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);padding-block:14px 10px}
+html{scroll-padding-top:96px}
+@media (max-width:760px){html{scroll-padding-top:120px}}
