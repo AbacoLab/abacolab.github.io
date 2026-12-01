@@ -1,11 +1,16 @@
 /* HL Audit on the site: only the frame (2 December 2026, task `hl-account-tool`). The account is read and drawn by the
    component HLAccount that phisys.app serves (`hl_account.js`, the same file as the HL Audit window of Phisys): one code,
    so the site and Phisys show the same numbers in the same order. This file only wires the address box to it.
-   Opening the page with no address in the link reads HLP, Hyperliquid's own vault, as the example, and does not count it
-   as a visitor's audit. */
+   Opening the page with no address in the link reads one public vault as the example, and does not count it as a
+   visitor's audit. The example is a vault that trades from its own address (Gio, 2 December 2026, on HLP: «trova un
+   account più interessante, questo ha 0 positions, orders, trades»; HLP trades through sub-accounts, so its parent shows
+   none): an open position, resting orders, trades that close, costs, a year of months, and few enough fills to read in
+   seconds. Read on 2 December 2026 over the open vaults in profit: a vault that only scales in and out shows one trade in
+   10,000 fills (Long HYPE & BTC | Short Garbage), and one with more than 10,000 fills keeps a first visitor a minute on
+   «Reading the fills» (22Cap, 65 s). A vault says its own name, so the line under the box names none. */
 (function () {
   'use strict';
-  var EXAMPLE = '0xdfc24b077bc1425ad1dea75bcb6f8158e10df303';   // HLP, Hyperliquid's own vault
+  var EXAMPLE = '0x0e008684ae576f280c5426a89d3f5e1da1fc7398';   // Akka Hyper AI, a public vault since November 2025
   var ADDR = /^0x[0-9a-fA-F]{40}$/;
   var form = document.getElementById('audit-form'), input = document.getElementById('audit-addr');
   var step = document.getElementById('audit-step'), host = document.getElementById('audit-view');
@@ -22,8 +27,8 @@
     });
     function read(addr, example) {
       if (!example) track('audit_run');
-      step.textContent = example ? 'This is HLP, Hyperliquid’s own vault, as an example. Paste any address above to read it.' : '';
-      view.load(addr.toLowerCase(), example ? 'HLP, Hyperliquid’s own vault' : undefined);
+      step.textContent = example ? 'An example: a public vault on Hyperliquid, read live. Paste any address above to audit it.' : '';
+      view.load(addr.toLowerCase());
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();

@@ -1022,3 +1022,6 @@ html{scroll-padding-top:96px}
 .audit-hero .audit-form{max-width:640px}
 .audit-hero + .sec.first{padding-top:18px}
 
+/* HL Audit: the button in Hyperliquid's colour, as the HL Audit pill of the header (Gio, 2 December 2026: «bottone audit azzurro hl») */
+.audit-hero .audit-form .btn.fill{background:#97fce4;border-color:#97fce4;color:#1b1d22}
+.audit-hero .audit-form .btn.fill:hover{background:#c8fff1;border-color:#c8fff1}
