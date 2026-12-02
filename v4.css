@@ -1,10 +1,10 @@
 /* v4: the home in a newer look, a prototype (1 December 2026). Loaded after site.css, on the home only.
-   Same palette and mark; new type (Geist, Instrument Serif italic for one accent, Geist Mono for numbers), lighter blocks. */
+   Same palette and mark; the type that became the palette's on 2 December 2026 (Geist, Instrument Serif italic for one accent, Geist Mono for numbers), lighter blocks. */
 body.v4{
   --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --serif:"Instrument Serif",Georgia,serif;
   --mono2:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --bg:#16181c; --card:#1d2025; --line:#2b2e35; --muted:#9a9ea7;
+  /* the grounds, the lines and the muted text are the palette's (site.css), not darker ones of its own (Gio, 2 December 2026: «ok per i colori») */
   background:var(--bg);font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.6;letter-spacing:-.005em;
 }
 .v4 h1,.v4 h2,.v4 h3,.v4 h4{font-family:var(--sans);font-weight:600;letter-spacing:-.035em;line-height:1.02}
@@ -15,7 +15,7 @@ body.v4{
 .v4main .kicker{margin:0;font:500 13px/1.4 var(--mono2);letter-spacing:.02em;color:var(--muted)}
 
 /* header: sticky, translucent */
-.v4top{position:sticky;top:0;z-index:20;background:rgba(22,24,28,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .2s}
+.v4top{position:sticky;top:0;z-index:20;background:rgba(27,29,34,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .2s}
 .v4top.scrolled{border-bottom-color:var(--line)}
 .v4top .row{display:flex;align-items:center;gap:24px;height:64px}
 .v4top .logo svg{height:28px}
@@ -301,3 +301,5 @@ body.v4:has(main form[data-mock="home-status"], main form[data-mock="notes-statu
 .v4 footer :is(.foot,.foot-sub,.cols,.col) h4,.v4 footer h4{font:500 13px/1.4 var(--mono);letter-spacing:.01em;color:var(--muted)}
 /* the Fibonacci line, one way on every page: mono, copper */
 .v4 .fib,.v4main .fib{font-family:var(--mono);font-weight:500;color:var(--cu);letter-spacing:0}
+/* the beta's title on Pricing, a section title like the others (it was the old display's 500) */
+.v4 .tvask h2{font-weight:600;font-size:var(--t-h2);letter-spacing:-.035em;line-height:1.02}

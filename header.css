@@ -1,5 +1,5 @@
 /* The site's header, for pages that do not load site.css (the studies). Kept in step with site.css by hand. */
-.top{--bg:#1b1d22;--fg:#ece8df;--muted:#a8abb2;--cu:#e07c4e;--b3:#6a6e77;--hl:#97fce4;--display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif}
+.top{--bg:#1b1d22;--fg:#ece8df;--muted:#a8abb2;--cu:#e07c4e;--b3:#6a6e77;--hl:#97fce4;--display:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 28px;padding-block:22px 6px}
 .top .logo{display:block;line-height:0;border-radius:6px}
 .top .logo svg{height:34px;width:auto;display:block}
@@ -25,8 +25,8 @@
 .top{margin-bottom:clamp(28px,5vw,56px)}
 
 /* v4: the site's header on the pages that load only this file (the hidden pages), standing on its own (1 December 2026) */
-.v4top.solo{--bg:#16181c;--fg:#ece8df;--muted:#9a9ea7;--cu:#e07c4e;--line:#2b2e35;--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  position:sticky;top:0;z-index:50;margin:0 calc(50% - 50vw);width:100vw;box-sizing:border-box;background:rgba(22,24,28,.78);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);font-family:var(--sans);letter-spacing:-.005em}
+.v4top.solo{--bg:#1b1d22;--fg:#ece8df;--muted:#a8abb2;--cu:#e07c4e;--line:#33363e;--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  position:sticky;top:0;z-index:50;margin:0 calc(50% - 50vw);width:100vw;box-sizing:border-box;background:rgba(27,29,34,.78);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);font-family:var(--sans);letter-spacing:-.005em}
 .v4top.solo *{box-sizing:border-box}
 .v4top.solo .wrap{width:100%;max-width:1360px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
 .v4top.solo .row{display:flex;align-items:center;gap:24px;height:64px}
@@ -44,3 +44,19 @@
 @keyframes hlbreath{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(151,252,228,.16)}50%{opacity:.55;box-shadow:0 0 0 5px rgba(151,252,228,.04)}}
 .v4top.solo .v4nav .audit i{animation:hlbreath 3.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.v4top.solo .v4nav .audit i{animation:none}}
+
+/* The type of 2 December 2026 on the pages that keep their own CSS (the research, the Albedo set): the same grammar as
+   the rest of the site. Titles in Geist 600, tight; the small labels in Geist Mono, 13px or less, in sentence case, never
+   spaced capitals (Gio, 2 December 2026: «sito e palette devono essere allineati così come il resto»). `html body`
+   outranks the page's own rules whatever their order. */
+html body :is(h1,h2,h3){font-weight:600;letter-spacing:-.03em}
+html body h1{letter-spacing:-.035em;line-height:1.04}
+html body :is(.eyebrow,.lbl,.ask,.tests .dir,figcaption,tr.grp td,.indl dt,.runl dt,.box2 .lbl2,.nextbox .lbl2,#tAll tr.grp th,.qs .tag,th,details summary,h4){text-transform:none;letter-spacing:0}
+html body .eyebrow{font:500 13px/1.45 var(--mono)}
+html body :is(.lbl,figcaption,.tests .dir,tr.grp td,.qs .tag,.ask){font-family:var(--mono);font-size:12.5px}
+html body th{font:500 12.5px/1.3 var(--mono)}
+html body h4{font-size:15px;color:var(--text-2)}
+html body details summary{font-weight:600}
+html body ol.dec>li::before{font-weight:600}
+html body .nxrow button,html body button.exb{letter-spacing:0;border-radius:999px}
+html body .v4top.solo :is(.pill,.login,.v4nav a){font-family:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none}
