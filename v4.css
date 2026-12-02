@@ -22,7 +22,7 @@ body.v4{
 .v4top .v4nav{display:flex;gap:4px;margin-left:24px;font-size:15px;font-weight:500}
 .v4top .v4nav a{white-space:nowrap;flex:none;padding:8px 12px;border-radius:8px;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .v4top .v4nav a:hover{color:var(--fg);background:rgba(255,255,255,.04)}
-.v4top .v4nav .audit i{width:6px;height:6px;border-radius:50%;background:#5fd4c4;box-shadow:0 0 0 3px rgba(95,212,196,.15)}
+.v4top .v4nav .audit i{width:6px;height:6px;border-radius:50%;background:#97fce4;box-shadow:0 0 0 3px rgba(151,252,228,.15)}
 .v4top .v4act{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:500}
 .v4top .v4act .login{padding:8px 12px;color:var(--muted);text-decoration:none}
 .v4top .v4act .login:hover{color:var(--fg)}
@@ -73,8 +73,8 @@ body.v4{
 .v4main .frame .bar span{width:10px;height:10px;border-radius:50%;background:#3a3d44}
 .v4main .frame .bar b{margin:0 auto;padding:3px 14px;border-radius:6px;background:rgba(255,255,255,.04);font:500 12px/1.4 var(--mono2);color:var(--dim);transform:translateX(-24px)}
 .v4main .pane{margin:0;position:relative}
-.v4main .pane img{display:block;width:100%;aspect-ratio:16/9.6;object-fit:cover;object-position:50% 0;border-radius:12px;background:var(--deep)}
-.v4main .pane figcaption{margin:16px auto 10px;max-width:56em;padding:0 12px;text-align:center;font-size:15.5px;color:var(--muted)}
+.v4main .pane img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;object-position:50% 50%;border-radius:12px;background:#1c1d21}
+.v4main .pane figcaption{margin:16px auto 10px;max-width:56em;padding:0 12px;text-align:center;font-size:15px;color:var(--muted)}
 .v4main .pane:not([hidden]){animation:panein .5s ease}
 @keyframes panein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
@@ -91,7 +91,7 @@ body.v4{
 /* sections */
 .v4main .v4sec{padding-block:clamp(72px,10vw,128px) 0}
 .v4main .v4sec .head{max-width:720px;margin-bottom:clamp(32px,4vw,48px);display:grid;gap:14px}
-.v4main .v4sec h2,.v4main .v4close h2{font-size:clamp(38px,5.4vw,68px)}
+.v4main .v4sec h2{font-size:var(--t-h2)}.v4main .v4close h2{font-size:clamp(36px,5vw,64px)}
 .v4main .v4sec .head > p:last-child{color:var(--muted);font-size:18px}
 .v4main .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media (max-width:980px){.v4main .grid3{grid-template-columns:minmax(0,1fr)}}
@@ -101,7 +101,7 @@ body.v4{
 .v4main .card .img{border-radius:12px;overflow:hidden;background:var(--deep);margin-bottom:8px}
 .v4main .card .img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 0;transition:transform .5s}
 .v4main a.card:hover .img img{transform:scale(1.03)}
-.v4main .card h3{font-size:24px;letter-spacing:-.03em}
+.v4main .card h3{font-size:22px;letter-spacing:-.03em}
 .v4main .card p{margin:0;color:var(--muted);font-size:15.5px}
 .v4main .card p b{color:var(--fg);font-weight:500}
 .v4main .card .num{font-size:20px;color:var(--cu)}
@@ -116,14 +116,6 @@ body.v4{
 .v4main .card.form button:hover{background:#fff}
 .v4main .card.form .status{font:400 13px/1.5 var(--sans);color:var(--dim)}
 
-/* doors */
-.v4main .door{display:flex;flex-direction:column;gap:10px;padding:28px 24px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
-.v4main .door.on{box-shadow:inset 0 0 0 1px rgba(224,124,78,.55),0 0 80px -30px rgba(224,124,78,.35)}
-.v4main .door h3{font-size:28px}
-.v4main .door p:not(.kicker){margin:0;color:var(--muted);font-size:15.5px;flex:1}
-.v4main .door a{align-self:flex-start;margin-top:10px;padding:10px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);color:var(--fg);text-decoration:none;font-weight:600;font-size:15px}
-.v4main .door a:hover{background:rgba(255,255,255,.04)}
-.v4main .door a.fill{background:var(--cu);color:#1a1210;box-shadow:none}
 
 /* closing */
 .v4main .v4close{padding-block:clamp(96px,12vw,160px);text-align:center;position:relative;overflow:hidden}
@@ -150,7 +142,7 @@ body.v4{
   --display:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --body:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --t-h1:clamp(40px,6.2vw,80px); --t-h2:clamp(30px,4vw,52px); --t-h3:clamp(20px,2vw,26px);
+  --t-h1:clamp(40px,6.2vw,80px); --t-h2:clamp(32px,4.4vw,56px); --t-h3:22px;
   --t-label:13px; --t-lede:clamp(17px,1.7vw,20px);
 }
 body.v4 *{text-transform:none !important}
@@ -230,7 +222,7 @@ body.v4:has(main form[data-mock="home-status"], main form[data-mock="notes-statu
 .v4 .st-latest .go .ic{width:18px;height:18px;color:currentColor}
 @media (max-width:700px){.v4 .st-latest{grid-template-columns:minmax(0,1fr)}.v4 .st-latest .txt{padding:4px 12px 12px}}
 .v4 .st-sub{display:flex;flex-direction:column;gap:12px;padding:26px 24px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
-.v4 .st-sub h3{font-size:24px}
+.v4 .st-sub h3{font-size:22px}
 .v4 .st-sub .say{margin:0;color:var(--muted);font-size:15.5px}
 .v4 .st-sub .say strong{color:var(--fg);font-weight:600}
 .v4 .st-sub .sub{display:grid;gap:8px}
@@ -243,23 +235,14 @@ body.v4:has(main form[data-mock="home-status"], main form[data-mock="notes-statu
 .v4 .st-next li{display:grid;gap:4px;padding:16px 18px;border:1px dashed var(--line);border-radius:14px}
 .v4 .st-next h4{margin:0;font-size:18px;letter-spacing:-.02em}
 .v4 .st-next p{margin:0;color:var(--muted);font-size:14.5px}
-/* the labels over the headings are gone (2 December 2026); their icons stay, alone, in copper */
-.v4 .eyebrow.ico{margin:0 0 2px;line-height:0}
-.v4 .eyebrow.ico .ic{width:22px;height:22px;color:var(--cu)}
-.v4 .eyebrow.ico .step{width:48px;height:12px}
 .v4 h3.pp-h{font-size:18px;margin-bottom:6px}
-.v4main .card .date{margin:0;font:500 13px/1.4 var(--mono2);color:var(--cu)}
-.v4main .door p.price{margin:0;font:600 26px/1.15 var(--sans);letter-spacing:-.03em;color:var(--fg);flex:none}
-.v4main .door{grid-template-rows:none}
-.v4main .door h3{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
+.v4main .card .date{margin:0}
 /* HL Audit in the menu: its light breathes, barely (2 December 2026) */
-@keyframes hlbreath{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(95,212,196,.16)}50%{opacity:.55;box-shadow:0 0 0 5px rgba(95,212,196,.04)}}
+@keyframes hlbreath{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(151,252,228,.16)}50%{opacity:.55;box-shadow:0 0 0 5px rgba(151,252,228,.04)}}
 .v4top .v4nav .audit i{animation:hlbreath 3.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.v4top .v4nav .audit i{animation:none}}
-/* home: the places left are a status; one way on under the doors */
+/* home: the beta's chip is a status */
 .v4main p.chip{margin:0;cursor:default}
-.v4main .plans-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--fg);font-weight:600;font-size:15px;text-decoration:none}
-.v4main .plans-link .ic{transition:transform .2s}.v4main .plans-link:hover .ic{transform:translateX(3px)}
 /* HL Audit: the component phisys.app serves takes Phisys's colour tokens (abaco.css, dark), given here on its host only */
 .v4 .hla-host{--text:#ece8df;--text-2:#a8abb2;--text-3:#8d9099;--line:#33363e;--line-strong:#4a4f5a;--surface:#1b1d22;--raised:#2a2d34;
   --deep:#17191d;--ground:#0e0f12;--panel:#22252b;--copper:#e07c4e;--up:#a5d6a7;--down:#b87878;--zero:#2a2d34;
@@ -268,8 +251,53 @@ body.v4:has(main form[data-mock="home-status"], main form[data-mock="notes-statu
 /* HL Audit: a short head, so the account's first screen sits in the window */
 .v4 .audit-hero{padding-block:clamp(20px,3vw,36px) 0;gap:0}
 .v4 .audit-hero .copy{gap:10px;max-width:none}
-.v4 .audit-hero .eyebrow.ico{display:none}
 .v4 .audit-hero h1{font-size:clamp(30px,3.6vw,44px)}
 .v4 .audit-hero .lede{font-size:16px;max-width:60em}
 .v4 .audit-hero .audit-form{max-width:640px}
 .v4 .audit-hero + .sec.first{padding-top:18px}
+/* HL Audit: the button in Hyperliquid's colour (Gio, 2 December 2026: «bottone audit azzurro hl»), and the menu light the same */
+.v4 .audit-hero .audit-form button{background:#97fce4;border-color:#97fce4;color:#1b1d22}
+.v4 .audit-hero .audit-form button:hover{background:#c8fff1;border-color:#c8fff1}
+
+/* ===== the second pass (2 December 2026): one type scale, the ladder, the crops ===== */
+/* one small label, everywhere: mono, 13px, muted; copper only where it tags the latest or the live */
+.v4 :is(.kicker,.date,.when,.st-h,.fine,.boosts,.sitem .kw,.levels .kw,.soonlist .sg,.soonlist p.on,.sitem .where small,.levels .where small,.status,.price-sub,.chiprow span,.packs .plan,.tier .flag,.v4plans .flag,.v4plans .pp small,.card.form .status,.st-sub .status,.pane figcaption small){font:500 13px/1.45 var(--mono);letter-spacing:.01em}
+.v4 :is(.kicker,.st-h,.fine,.sitem .kw,.levels .kw,.soonlist p.on,.sitem .where small,.levels .where small,.price-sub,.chiprow span,.packs .plan){color:var(--muted)}
+.v4 :is(.date,.when,.boosts,.boosts a,.soonlist .sg){color:var(--cu)}
+.v4 .boosts a{text-decoration:none}
+.v4 .boosts b{font-weight:600}
+/* the spaced-out capitals of the old labels, now in lowercase: no spacing */
+.v4 :is(.slegend dt,.sjump a,.levels summary,.levels .where a,.levels .where .notyet,.sitem .where a,.sitem .where .notyet,.packs .plan,.tier .flag,.plan .pn,.when,.who,.tag){letter-spacing:0}
+/* one scale of titles: h2 of a section, h3 of a card, h4 inside a card */
+.v4 .sec-head h2,.v4main .v4sec .head h2{font-size:var(--t-h2);letter-spacing:-.035em}
+.v4 .sec-head .lede,.v4main .v4sec .head > p:last-child{font-size:18px;color:var(--muted);max-width:52em}
+.v4 :is(.tile,.sitem .sbody,.st-sub,.soonlist,.levels,.tvrow,.card,.co .card,.nextsteps) h3{font-size:22px;letter-spacing:-.03em}
+.v4 :is(.st-next,.levels,.foot) h4{font-size:18px;letter-spacing:-.02em}
+.v4 :is(.tile p,.sitem .sbody p:not(.kw),.levels li p:not(.kw),.soonlist p:not(.sg):not(.on),.st-next p,.tvrow p,.faq p){font-size:15px;line-height:1.55}
+/* the ladder, one block on the home and on Phisys: five plans, each a door to its place on Pricing */
+.v4 .plans.v4plans{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:980px){.v4 .plans.v4plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.v4 .plans.v4plans{grid-template-columns:minmax(0,1fr)}}
+.v4 .v4plans .plan{position:relative;display:flex;flex-direction:column;gap:8px;padding:24px 20px 22px;border:0;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.v4 .v4plans .plan:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 30px 60px -30px rgba(0,0,0,.8)}
+.v4 .v4plans .plan.on{box-shadow:inset 0 0 0 1px rgba(224,124,78,.55),0 0 80px -30px rgba(224,124,78,.3)}
+.v4 .v4plans .plan.on:hover{box-shadow:inset 0 0 0 1px rgba(224,124,78,.8),0 30px 60px -30px rgba(0,0,0,.8)}
+.v4 .v4plans .tk{width:40px;height:auto;margin:0 0 6px}
+.v4 .v4plans .pn{font:500 15px/1.2 var(--sans);color:var(--muted)}
+.v4 .v4plans .pp{font:600 clamp(30px,2.6vw,36px)/1 var(--sans);letter-spacing:-.04em;color:var(--fg);font-variant-numeric:tabular-nums lining-nums}
+.v4 .v4plans .pp small{display:inline;margin-left:6px;color:var(--dim)}
+.v4 .v4plans .pl{color:var(--muted);font-size:15px;line-height:1.45}
+.v4 .v4plans .flag{position:absolute;top:-12px;left:16px;padding:5px 10px;border-radius:999px;background:var(--cu);color:#1a1210;font:600 12.5px/1.2 var(--sans)}
+.v4 .plans-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--fg);font-weight:600;font-size:15px;text-decoration:none}
+.v4 .plans-link .ic{width:18px;height:18px;transition:transform .2s}.v4 .plans-link:hover .ic{transform:translateX(3px)}
+/* the crops: a 16/9 picture in a 16/9 box */
+.v4 .studies .thumb{aspect-ratio:16/9}
+.v4 .levels li img{aspect-ratio:16/9}
+/* the motto's last line, in copper (Gio, 2 December 2026) */
+.v4main .v4close p b.cu{color:var(--cu);font-weight:500}
+/* the home's hero, a touch smaller, so the display and the pages' titles belong to one family */
+.v4main .v4hero h1{font-size:clamp(44px,7.6vw,100px)}
+/* the footer's small titles, the same label as everywhere, on the phone too */
+.v4 footer :is(.foot,.foot-sub,.cols,.col) h4,.v4 footer h4{font:500 13px/1.4 var(--mono);letter-spacing:.01em;color:var(--muted)}
+/* the Fibonacci line, one way on every page: mono, copper */
+.v4 .fib,.v4main .fib{font-family:var(--mono);font-weight:500;color:var(--cu);letter-spacing:0}
