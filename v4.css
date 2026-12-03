@@ -254,6 +254,8 @@ body.v4:has(main form[data-mock="home-status"], main form[data-mock="notes-statu
 .v4 .audit-hero h1{font-size:clamp(30px,3.6vw,44px)}
 .v4 .audit-hero .lede{font-size:16px;max-width:60em}
 .v4 .audit-hero .audit-form{max-width:640px}
+/* the address box in the type of numbers (3 December 2026: the one rule audit.css, October's report, still gave the page) */
+.v4 .audit-hero .audit-form input{font-family:var(--mono);font-size:15px}
 .v4 .audit-hero + .sec.first{padding-top:18px}
 /* HL Audit: the button in Hyperliquid's colour (Gio, 2 December 2026: «bottone audit azzurro hl»), and the menu light the same */
 .v4 .audit-hero .audit-form button{background:#97fce4;border-color:#97fce4;color:#1b1d22}
