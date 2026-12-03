@@ -310,3 +310,9 @@ body.v4:has(main form[data-mock="home-status"], main form[data-mock="notes-statu
 .v4main .v4hero .sub{display:block}
 .v4hero .sub .l{display:block}
 @media (max-width:640px){.v4hero .sub .l{display:inline}}
+
+/* ⛔ one height for the round buttons (3 December 2026, Gio: «il bottone audit mi sembra più cicciotto»): they went from 44 to
+   49 px by font, icon and the form around them. Now 46, and a form's box as tall as its button */
+.v4 .btn:not(.sm){height:46px;padding-top:0;padding-bottom:0}
+.v4main .b1,.v4main .b2{height:46px;font-size:15.5px}
+.v4 .sub input{height:46px;padding-top:0;padding-bottom:0}

@@ -21,9 +21,13 @@
       step.textContent = 'The audit could not load from phisys.app. Try again in a minute.';
       return;
     }
+    // Share on X (3 December 2026): the component draws the card with the header's logo; phisys.app keeps it under a short
+    // link that X previews and that opens this account's audit here
+    var logo = document.querySelector('.logo svg');
     var view = window.HLAccount.mount(host, {
       empty: 'Paste a Hyperliquid address above to audit it: its curve, trades, costs, positions and resting orders.',
-      onError: function (e) { if (e) step.textContent = String(e); }
+      onError: function (e) { if (e) step.textContent = String(e); },
+      share: { logo: logo ? logo.outerHTML : '', onShare: function () { track('audit_share'); } }
     });
     function read(addr, example) {
       if (!example) track('audit_run');
