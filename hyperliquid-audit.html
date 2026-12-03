@@ -69,10 +69,10 @@
   <div class="wrap narrow">
     <details class="method"><summary><h2 id="method-h">How it is counted</h2></summary>
       <ul>
-        <li>Everything comes from Hyperliquid&rsquo;s public API, called from your browser. We keep no copy of the address or the results.</li>
+        <li>Everything comes from Hyperliquid&rsquo;s public API, called from your browser. Only the daily closes that refine the curve come from phisys.app. We keep no copy of the address or the results. Your browser keeps what it read, so the next audit is faster.</li>
         <li>Trades and costs cover the latest 10,000 fills at most, the ones Hyperliquid serves. A trade runs from flat to flat on one asset; a trade already open at the first fill counts from there.</li>
         <li>Net is gross from closed trades, less fees, plus funding received or less funding paid. Spot fills count only for fees.</li>
-        <li>The curve uses the account&rsquo;s value and profit history from Hyperliquid, with deposits and withdrawals taken out of each step. Between its points the values are read on a straight line: an estimate, marked as one.</li>
+        <li>The curve uses the account&rsquo;s value and profit history from Hyperliquid, with deposits and withdrawals taken out of each step. When daily closes are available, it is rebuilt day by day from trades, funding and those closes. Otherwise the values between its points are read on a straight line: an estimate, marked as one.</li>
         <li>Maker against taker uses the fee rates the account actually paid. The spread a taker crosses is not counted, so the gap is if anything larger.</li>
         <li>&ldquo;Shorter than the costs&rdquo; uses, for each of 55 perps, the time the typical move takes to pay two taker round trips, from <a href="studies/timeframe-cost.html">our study</a>. Other assets are left out of that count.</li>
         <li>Past results, read from public data. Not advice and not a rating.</li>
