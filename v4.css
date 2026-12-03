@@ -316,3 +316,10 @@ body.v4:has(main form[data-mock="home-status"], main form[data-mock="notes-statu
 .v4 .btn:not(.sm){height:46px;padding-top:0;padding-bottom:0}
 .v4main .b1,.v4main .b2{height:46px;font-size:15.5px}
 .v4 .sub input{height:46px;padding-top:0;padding-bottom:0}
+/* HL Audit: the address box and its button smaller than the page's round buttons (3 December 2026, Gio: «il bottone audit è
+   ancora grande, anche il campo accanto va ridotto»): 40 px, the height of the menu's items */
+.v4 .audit-hero .audit-form{max-width:600px}
+.v4 .audit-hero .audit-form input,.v4 .audit-hero .audit-form button{height:40px;font-size:14px}
+.v4 .audit-hero .audit-form button{padding:0 18px}
+/* the three drawings of «Read past the profit»: a little wider than a tile's mark, they are small charts */
+.v4 #counts .tile .art svg{max-width:150px}

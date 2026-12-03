@@ -31,7 +31,7 @@
     });
     function read(addr, example) {
       if (!example) track('audit_run');
-      step.textContent = example ? 'An example: a public vault on Hyperliquid, read live. Paste any address above to audit it.' : '';
+      step.textContent = '';   // the example says nothing of itself (Gio, 3 December 2026: «togli»): the vault names itself
       view.load(addr.toLowerCase());
     }
     form.addEventListener('submit', function (e) {
