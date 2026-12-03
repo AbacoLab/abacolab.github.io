@@ -1132,3 +1132,15 @@ body.v4 footer,footer{border-top:0;background:transparent}
 .foot-bar{border-top:1px solid var(--line);background:rgba(27,29,34,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
 @media (min-width:800px){.foot,body.v4 .foot{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;column-gap:56px;align-items:start}}
 .foot .links{white-space:normal}
+
+/* the plan cards on the home and Phisys: one item a line, no sentence (Gio, 4 December 2026: «more schematic») */
+.v4 .v4plans .pl{display:flex;flex-direction:column;gap:3px}
+.v4 .v4plans .pl > span{display:block}
+/* the HL Audit's three tiles: the title and its text first, then the example (Gio, 4 December 2026); on a wide screen the
+   three share their rows, so the titles, the texts and the examples each start on one line */
+body.v4 #counts .trio .tile{padding-bottom:clamp(22px,2.6vw,32px);grid-template-rows:auto auto 1fr}
+body.v4 #counts .trio .tile .demo{align-self:start;margin-top:6px}
+@media (min-width:860px){
+  body.v4 #counts .trio{grid-template-rows:auto auto auto}
+  body.v4 #counts .trio .tile{grid-row:span 3;grid-template-rows:subgrid}
+}
