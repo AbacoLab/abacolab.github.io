@@ -303,3 +303,7 @@ body.v4:has(main form[data-mock="home-status"], main form[data-mock="notes-statu
 .v4 .fib,.v4main .fib{font-family:var(--mono);font-weight:500;color:var(--cu);letter-spacing:0}
 /* the beta's title on Pricing, a section title like the others (it was the old display's 500) */
 .v4 .tvask h2{font-weight:600;font-size:var(--t-h2);letter-spacing:-.035em;line-height:1.02}
+
+/* the hero's three lines: one per line on wide screens, flowing on the phone */
+.v4hero .sub .l{display:block}
+@media (max-width:640px){.v4hero .sub .l{display:inline}}
