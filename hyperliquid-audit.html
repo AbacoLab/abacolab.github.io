@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="abaco-mark-small.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="site.css?v=202612022000">
+<link rel="stylesheet" href="site.css?v=202612032200">
 <link rel="stylesheet" href="v4.css?v=17">
 <script src="v4.js?v=15" defer></script>
 <script src="site.js?v=202612022000" defer></script>
@@ -55,7 +55,7 @@
   <div class="copy wide">
     <h1>Hyperliquid Account Audit</h1>
     <p class="lede">Paste an address: what the account made, what it paid to make it, and how deep it fell on the way. Your browser reads Hyperliquid&rsquo;s public data; nothing passes through us.</p>
-    <form class="sub audit-form" id="audit-form" novalidate><label class="sr" for="audit-addr">Hyperliquid address or vault</label><input id="audit-addr" type="text" placeholder="0x… account or vault address" autocomplete="off" spellcheck="false" inputmode="text"><button class="btn fill" type="submit">Audit</button></form>
+    <form class="sub audit-form" id="audit-form" data-sun novalidate><label class="sr" for="audit-addr">Hyperliquid address or vault</label><input id="audit-addr" type="text" placeholder="0x… account or vault address" autocomplete="off" spellcheck="false" inputmode="text"><button class="btn fill" type="submit">Audit</button></form>
         <p class="status" id="audit-step" aria-live="polite"></p>
   </div>
 </section>
@@ -77,5 +77,6 @@
     <div class="foot-sub"><h4>Monthly report</h4><form class="sub" data-mock="foot-status" novalidate><label class="sr" for="foot-email">Email</label><input id="foot-email" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="submit">Send it</button></form><p class="status" id="foot-status" aria-live="polite">Studies and news on Abaco tools.<br>Unsubscribe in one click.</p></div>
   </div>
 </footer>
+<script src="/sunflower.js?v=16" defer></script>
 </body>
 </html>
