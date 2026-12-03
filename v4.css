@@ -243,11 +243,13 @@ body.v4:has(main form[data-mock="home-status"], main form[data-mock="notes-statu
 @media (prefers-reduced-motion:reduce){.v4top .v4nav .audit i{animation:none}}
 /* home: the beta's chip is a status */
 .v4main p.chip{margin:0;cursor:default}
-/* HL Audit: the component phisys.app serves takes Phisys's colour tokens (abaco.css, dark), given here on its host only */
-.v4 .hla-host{--text:#ece8df;--text-2:#a8abb2;--text-3:#8d9099;--line:#33363e;--line-strong:#4a4f5a;--surface:#1b1d22;--raised:#2a2d34;
+/* HL Audit: the component phisys.app serves takes Phisys's colour tokens (abaco.css, dark), given here on its host and on
+   the example charts of «Read past the profit» only */
+.v4 .hla-host,.v4 #counts .demo{--text:#ece8df;--text-2:#a8abb2;--text-3:#8d9099;--line:#33363e;--line-strong:#4a4f5a;--surface:#1b1d22;--raised:#2a2d34;
   --deep:#17191d;--ground:#0e0f12;--panel:#22252b;--copper:#e07c4e;--up:#a5d6a7;--down:#b87878;--zero:#2a2d34;
   --up-1:#41513f;--up-2:#556a52;--up-3:#728e6f;--up-4:#90b18c;--up-5:#a5d6a7;--down-1:#4d3030;--down-2:#613e3e;--down-3:#774c4c;--down-4:#8b5959;--down-5:#b87878;
-  --text-rgb:236,232,223;--up-rgb:165,214,167;--down-rgb:184,120,120;--copper-rgb:224,124,78;min-height:420px;color:var(--text)}
+  --text-rgb:236,232,223;--up-rgb:165,214,167;--down-rgb:184,120,120;--copper-rgb:224,124,78;color:var(--text)}
+.v4 .hla-host{min-height:420px}
 /* HL Audit: a short head, so the account's first screen sits in the window */
 .v4 .audit-hero{padding-block:clamp(20px,3vw,36px) 0;gap:0}
 .v4 .audit-hero .copy{gap:10px;max-width:none}
@@ -321,5 +323,20 @@ body.v4:has(main form[data-mock="home-status"], main form[data-mock="notes-statu
 .v4 .audit-hero .audit-form{max-width:600px}
 .v4 .audit-hero .audit-form input,.v4 .audit-hero .audit-form button{height:40px;font-size:14px}
 .v4 .audit-hero .audit-form button{padding:0 18px}
-/* the three drawings of «Read past the profit»: a little wider than a tile's mark, they are small charts */
-.v4 #counts .tile .art svg{max-width:150px}
+/* «Read past the profit»: each tile shows its chart on example data, drawn with the audit's own pieces (`hl_account.css`),
+   so the tile teaches how to read the chart below (3 December 2026, Gio: «al posto delle illustrazioni metti dei dati demo») */
+.v4 #counts .tile .demo{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;gap:8px;font-size:12px}
+.v4 #counts .demo svg{display:block;width:100%;height:auto;overflow:visible}
+.v4 #counts .demo .dm-l{font:400 10.5px var(--hla-lab);fill:var(--text-3)}
+.v4 #counts .demo .dm-dn{fill:var(--down);font-family:var(--hla-num)}
+.v4 #counts .demo .dm-c{font:400 10.5px var(--hla-lab);fill:var(--copper)}
+.v4 #counts .demo .dm-mark{stroke:var(--copper);stroke-width:1;stroke-dasharray:3 3;fill:none;vector-effect:non-scaling-stroke}
+.v4 #counts .demo .dm-dot{fill:var(--copper)}
+.v4 #counts .demo .dm-head{display:flex;justify-content:space-between;margin:0;font-size:11px;color:var(--text-3)}
+.v4 #counts .demo .dm-foot{margin:2px 0 0;font-size:12px;color:var(--text-2,var(--text-3));line-height:1.5}
+.v4 #counts .demo .dm-foot b{font-family:var(--hla-num);color:var(--text)}
+.v4 #counts .demo .hla-fr{grid-template-columns:62px 1fr 72px;font-size:12px}
+.v4 #counts .demo .hla-qs{background:transparent}
+.v4 #counts .demo .hla-q{padding:8px 10px;cursor:default}
+.v4 #counts .demo .hla-q:hover{background:transparent}
+.v4 #counts .demo .dm-ends{display:flex;justify-content:space-between;font-size:10px;color:var(--text-3);margin-top:2px}
