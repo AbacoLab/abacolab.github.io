@@ -1,0 +1,9 @@
+{
+  "home":        {"page": "index.html",             "label": "Phisys by Abaco",          "picture": "img/phisys/book.webp"},
+  "phisys":      {"page": "phisys.html",            "label": "Phisys",                   "picture": "img/phisys/walk-forward.webp"},
+  "pricing":     {"page": "pricing.html",           "label": "Pricing",                  "picture": "plans"},
+  "studies":     {"page": "studies.html",           "label": "Studies",                  "picture": "img/studies/hl-accounts.webp"},
+  "albedo":      {"page": "albedo-set.html",        "label": "Albedo set",               "picture": "img/scripts/albedo-equity.webp"},
+  "audit":       {"page": "hyperliquid-audit.html", "label": "In your browser",          "picture": "live"},
+  "tradingview": {"page": "scripts.html",           "label": "TradingView · OpenMarket", "picture": "img/scripts/albedo.webp"}
+}

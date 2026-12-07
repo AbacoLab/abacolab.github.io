@@ -1,0 +1,60 @@
+# The link previews of the site (img/og/*.png), drawn from the pages themselves by .github/og/build_cards.py:
+# its docstring says how and why. A card is redrawn only when its page, its picture or the fonts change.
+name: Link previews
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'img/**'
+      - '!img/og/**'
+      - 'fonts.css'
+      - 'fonts/**'
+      - 'site.css'
+      - 'v4.css'
+      - 'audit-frame.js'
+      - '.github/og/build_cards.py'
+      - '.github/og/cards.json'
+      - '.github/workflows/link-previews.yml'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Cards to redraw even if unchanged: all, or names separated by commas (home,audit)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: link-previews
+  cancel-in-progress: false
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install websocket-client==1.8.0
+      - name: Draw the cards whose page changed
+        env:
+          FORCE: ${{ inputs.force }}
+        run: python3 .github/og/build_cards.py --force "$FORCE"
+      - name: Publish them
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "every card is current"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A img/og .github/og/state.json
+          git add -u
+          git commit -q -m "Link previews: redrawn from their pages"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          curl -sSf -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" > /dev/null
