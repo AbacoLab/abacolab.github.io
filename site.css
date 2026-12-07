@@ -997,7 +997,9 @@ html{scroll-padding-top:96px}
 .sshot figcaption.corner.bl{top:auto;bottom:14px}
 .sshot figcaption.corner.tr{left:auto;right:calc(6% + 10px)}
 .sshot.next figcaption span,.sshot figcaption.corner span{font:600 14px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--fg);background:rgba(23,25,29,.82);border:1px solid var(--cu-line);border-radius:999px;padding:10px 18px}
-.sbody{display:flex;flex-direction:column;gap:8px;padding:clamp(20px,2.6vw,30px)}
+.sbody{position:relative;display:flex;flex-direction:column;gap:8px;padding:clamp(20px,2.6vw,30px)}
+.sbadge{position:absolute;top:clamp(20px,2.6vw,30px);right:clamp(20px,2.6vw,30px);font:600 10.5px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--cu);border:1px solid var(--cu-line);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.sbadge + h3{padding-right:124px}
 .sitem h3{font-size:var(--t-h3)}
 .sitem .kw{font:500 12.5px/1.45 var(--mono);letter-spacing:.03em;color:var(--muted)}
 .sbody > p:not(.kw){color:var(--muted);font-size:16px;max-width:none}
