@@ -1161,4 +1161,10 @@ body.v4 .levels li p.acc{margin:6px 0 0;font:500 13px/1.45 var(--mono);letter-sp
 .foot .social{display:flex;align-items:center;gap:20px}
 .foot .social a{display:inline-flex;color:var(--muted)}
 .foot .social a:hover{color:var(--fg)}
-.foot .social svg{width:20px;height:20px;fill:currentColor}
+/* the four marks cut to their own outline, then sized by eye to weigh the same */
+.foot .social{gap:22px}
+.foot .social svg{width:auto;fill:currentColor}
+.foot .social .i-x{height:18.5px}
+.foot .social .i-tv{height:13px}
+.foot .social .i-om{height:19px}
+.foot .social .i-dc{height:16px}
