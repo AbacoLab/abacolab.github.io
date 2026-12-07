@@ -1128,12 +1128,12 @@ body.has-sun,body.v4.has-sun{background:transparent}
 body.has-sun main :is(h1,h2,h3,p,li,dt,dd,figcaption){text-shadow:0 0 3px var(--bg),0 0 10px var(--bg),0 0 18px var(--bg)}
 
 /* the footer, 3 December 2026 (Gio): the Monthly report form out of the footer of every page; Write out too
-   (7 December 2026), «Out there» on the right, aligned right; the footer on the header's ground (translucent, the sunflower blurred behind it) with its rule
+   (7 December 2026); on the right only the four marks, in the colour of the text; the footer on the header's ground (translucent, the sunflower blurred behind it) with its rule
    across the whole window, while the rule above «Join the beta» is only as wide as the column */
 body.v4 footer,footer{border-top:0;background:transparent}
 .beta-band{background-position:top center}
 .foot-bar{border-top:1px solid var(--line);background:rgba(27,29,34,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
-@media (min-width:800px){.foot,body.v4 .foot{grid-template-columns:minmax(0,1fr) auto;column-gap:56px;align-items:start}.foot .links{text-align:right}}
+@media (min-width:800px){.foot,body.v4 .foot{grid-template-columns:minmax(0,1fr) auto;column-gap:56px;align-items:start}.foot .social{justify-content:flex-end}}
 .foot .links{white-space:normal}
 
 /* the plan cards on the home and Phisys: one item a line, no sentence (Gio, 4 December 2026: «more schematic») */
@@ -1157,3 +1157,8 @@ body.v4 #counts .trio .tile .demo{align-self:start;margin-top:6px}
 .splat small{font:500 13px/1.45 var(--mono);letter-spacing:.01em;color:var(--muted)}
 body.v4 .sitem .sbody > p.acc{margin:auto 0 0;padding-top:14px;border-top:1px solid var(--line);font:500 13px/1.45 var(--mono);letter-spacing:.01em;color:var(--muted)}
 body.v4 .levels li p.acc{margin:6px 0 0;font:500 13px/1.45 var(--mono);letter-spacing:.01em;color:var(--muted)}
+
+.foot .social{display:flex;align-items:center;gap:20px}
+.foot .social a{display:inline-flex;color:var(--muted)}
+.foot .social a:hover{color:var(--fg)}
+.foot .social svg{width:20px;height:20px;fill:currentColor}
