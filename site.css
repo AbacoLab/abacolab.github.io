@@ -1144,3 +1144,13 @@ body.v4 #counts .trio .tile .demo{align-self:start;margin-top:6px}
   body.v4 #counts .trio{grid-template-rows:auto auto auto}
   body.v4 #counts .trio .tile{grid-row:span 3;grid-template-rows:subgrid}
 }
+/* Scripts: the platforms once, above the scripts; each script keeps only its access (Gio, 7 December 2026) */
+.splat{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 30px;margin:2px 0 4px}
+.splat a,.splat .notyet{display:inline-flex;align-items:baseline;gap:8px;font:600 16px/1.2 var(--sans);letter-spacing:0;color:var(--fg);text-decoration:none}
+.splat a .tri{width:11px;height:11px;color:var(--cu);align-self:center;flex:none}
+.splat a:hover{color:var(--cu)}
+.splat a:hover .tri{transform:translateX(2px)}
+.splat .notyet{color:var(--muted)}
+.splat small{font:500 13px/1.45 var(--mono);letter-spacing:.01em;color:var(--muted)}
+body.v4 .sitem .sbody > p.acc{margin:auto 0 0;padding-top:14px;border-top:1px solid var(--line);font:500 13px/1.45 var(--mono);letter-spacing:.01em;color:var(--muted)}
+body.v4 .levels li p.acc{margin:6px 0 0;font:500 13px/1.45 var(--mono);letter-spacing:.01em;color:var(--muted)}
