@@ -1127,13 +1127,13 @@ body.has-sun,body.v4.has-sun{background:transparent}
 /* a halo of the page's ground behind the words that sit on the field, so no bead crosses a letter */
 body.has-sun main :is(h1,h2,h3,p,li,dt,dd,figcaption){text-shadow:0 0 3px var(--bg),0 0 10px var(--bg),0 0 18px var(--bg)}
 
-/* the footer, 3 December 2026 (Gio): the Monthly report form out of the footer of every page, the three that stay
-   spread over the width; the footer on the header's ground (translucent, the sunflower blurred behind it) with its rule
+/* the footer, 3 December 2026 (Gio): the Monthly report form out of the footer of every page; Write out too
+   (7 December 2026), «Out there» on the right, aligned right; the footer on the header's ground (translucent, the sunflower blurred behind it) with its rule
    across the whole window, while the rule above «Join the beta» is only as wide as the column */
 body.v4 footer,footer{border-top:0;background:transparent}
 .beta-band{background-position:top center}
 .foot-bar{border-top:1px solid var(--line);background:rgba(27,29,34,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
-@media (min-width:800px){.foot,body.v4 .foot{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;column-gap:56px;align-items:start}}
+@media (min-width:800px){.foot,body.v4 .foot{grid-template-columns:minmax(0,1fr) auto;column-gap:56px;align-items:start}.foot .links{text-align:right}}
 .foot .links{white-space:normal}
 
 /* the plan cards on the home and Phisys: one item a line, no sentence (Gio, 4 December 2026: «more schematic») */
