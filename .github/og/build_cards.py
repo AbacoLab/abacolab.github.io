@@ -152,7 +152,7 @@ def fingerprint(key, page):
     pic = CARDS[key]["picture"]
     if pic == "live":      # the dashboard is drawn by the page and its scripts; the account's numbers move every day and do not count
         for f in (CARDS[key]["page"], "audit-frame.js", "v4.css", "site.css"):
-            h.update(read(f, "rb"))
+            h.update(re.sub(rb"(img/og/[\w-]+\.png)\?v=[0-9A-Za-z]+", rb"\1", read(f, "rb")))     # not its own ?v=, or it redraws forever
     elif pic != "plans":
         h.update(read(pic, "rb"))
     return h.hexdigest()[:16]
