@@ -355,3 +355,4 @@ body.v4:has(main form[data-mock="home-status"], main form[data-mock="notes-statu
 .v4 main[data-plat="tv"] [data-only]:not([data-only~="tv"]),.v4 main[data-plat="om"] [data-only]:not([data-only~="om"]),.v4 main[data-plat="mmt"] [data-only]:not([data-only~="mmt"]){display:none}
 .v4 .splat small{flex-basis:100%}
 @media (max-width:520px){.v4 .ptabs button{padding:9px 13px;font-size:14px}}
+.v4 .phero .splat + .boosts{margin-top:0}
