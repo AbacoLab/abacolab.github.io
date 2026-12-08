@@ -850,6 +850,9 @@ html.zoomed{overflow:hidden}
 .cmpfold > summary{justify-content:flex-start}
 /* pricing: four plans in a row, Adept's line takes three lines, so every plan keeps room for three and the prices line up */
 @media (min-width:1061px){.tiers .tier .for{min-height:3lh}}
+/* pricing: five plans in a row, a little smaller inside so "Apprentice" and the prices keep to one line */
+.tier .flag{white-space:nowrap}
+@media (min-width:1061px){.tiers.five .tname{font-size:24px}.tiers.five .name{gap:8px}.tiers.five .name .tk{width:34px;flex:none}.v4 .tiers.five .tier .price-sub,.v4 .tiers.five .tier .price-sub.offer span{font-size:12px}.tiers.five .price-sub.offer b{font-size:22px}}
 /* pricing: a list price struck through, the offer beside it (Novice) */
 .price s{color:var(--muted);text-decoration-thickness:3px}
 .price-sub.offer{display:grid;gap:6px;margin-top:2px;min-height:0}
