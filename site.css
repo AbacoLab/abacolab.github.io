@@ -848,7 +848,10 @@ html.zoomed{overflow:hidden}
 /* pricing: the comparison sits right under "In every plan", no rule between them */
 .v4 .allpaid + details.fold{border-top:0}
 /* pricing: a list price struck through, the offer beside it (Novice) */
-.price s{color:var(--dim);font-size:.55em;font-weight:400;letter-spacing:0;margin-right:12px;text-decoration-thickness:2px}
+.price s{color:var(--muted);text-decoration-thickness:3px}
+.price-sub.offer{display:grid;gap:6px;margin-top:2px;min-height:0}
+.price-sub.offer b{font:500 clamp(24px,2.4vw,30px)/1.05 var(--display);letter-spacing:-.03em;text-transform:none;color:var(--fg)}
+.price-sub.offer span{font-size:15px}
 @media (max-width:640px){.beta-top .tvform input{flex-basis:100%}}
 /* phisys page: a little more air between manual, algo and book */
 #prove,#run{margin-top:clamp(16px,2.5vw,36px)}
