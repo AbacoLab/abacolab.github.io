@@ -345,3 +345,13 @@ body.v4:has(main form[data-mock="home-status"], main form[data-mock="notes-statu
 .v4 #counts .demo .hla-q{padding:8px 10px;cursor:default}
 .v4 #counts .demo .hla-q:hover{background:transparent}
 .v4 #counts .demo .dm-ends{display:flex;justify-content:space-between;font-size:10px;color:var(--text-3);margin-top:2px}
+/* Scripts: one tab per platform, switched in place (8 December 2026) */
+.v4 .ptabs{display:inline-flex;width:fit-content;justify-self:start;align-self:flex-start;gap:4px;padding:4px;margin:6px 0 2px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.v4 .ptabs button{appearance:none;border:0;border-radius:999px;padding:9px 18px;background:none;font:600 15px/1 var(--sans);color:var(--text-2);cursor:pointer}
+.v4 .ptabs button:hover{color:var(--text)}
+.v4 .ptabs button[aria-selected="true"]{background:var(--cu);color:#1a1210}
+.v4 .ptabs button:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
+.v4 main[data-plat="tv"] [data-on]:not([data-on~="tv"]),.v4 main[data-plat="om"] [data-on]:not([data-on~="om"]),.v4 main[data-plat="mmt"] [data-on]:not([data-on~="mmt"]),
+.v4 main[data-plat="tv"] [data-only]:not([data-only~="tv"]),.v4 main[data-plat="om"] [data-only]:not([data-only~="om"]),.v4 main[data-plat="mmt"] [data-only]:not([data-only~="mmt"]){display:none}
+.v4 .splat small{flex-basis:100%}
+@media (max-width:520px){.v4 .ptabs button{padding:9px 13px;font-size:14px}}
