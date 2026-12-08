@@ -840,10 +840,10 @@ html.zoomed{overflow:hidden}
 .seats.wait .dots i.on{background:var(--b2)}
 .seats.wait p{opacity:0}
 @media (max-width:640px){.seats .dots{grid-template-columns:repeat(15,10px)}}
-/* the beta form: room for "TradingView username (access to scripts, optional)" */
+/* the beta form: an email field of the usual length, then the two buttons */
 .beta-top .tvform{max-width:none}
-.beta-top #beta-tv{flex:1.4 1 380px}
-@media (max-width:640px){.beta-top #beta-tv{flex-basis:100%}.beta-top #beta-tv::placeholder{font-size:14.5px}}
+.beta-top .tvform input{flex:0 1 340px}
+@media (max-width:640px){.beta-top .tvform input{flex-basis:100%}}
 /* phisys page: a little more air between manual, algo and book */
 #prove,#run{margin-top:clamp(16px,2.5vw,36px)}
 /* reels: arrows on the sides and a fade where more waits */
