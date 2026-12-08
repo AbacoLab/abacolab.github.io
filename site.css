@@ -847,6 +847,9 @@ html.zoomed{overflow:hidden}
 .beta-top + .phero{padding-top:clamp(16px,2.5vw,32px)}
 /* pricing: the comparison sits right under "In every plan", no rule between them */
 .v4 .allpaid + details.fold{border-top:0}
+.cmpfold > summary{justify-content:flex-start}
+/* pricing: four plans in a row, Adept's line takes three lines, so every plan keeps room for three and the prices line up */
+@media (min-width:1061px){.tiers .tier .for{min-height:3lh}}
 /* pricing: a list price struck through, the offer beside it (Novice) */
 .price s{color:var(--muted);text-decoration-thickness:3px}
 .price-sub.offer{display:grid;gap:6px;margin-top:2px;min-height:0}
