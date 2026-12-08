@@ -556,6 +556,9 @@ footer{border-top:1px solid var(--line);background:var(--deep);margin-top:clamp(
 
 /* compare: equal plan columns with a light rule between them */
 .tbl.cmp table{table-layout:fixed}
+/* pricing: the comparison on a card of its own, the group rows a shade deeper */
+.tbl.cmp{background:var(--card)}
+.tbl.cmp thead th,.tbl.cmp tr.grp th{background:var(--deep)}
 .tbl.cmp thead th:first-child{width:34%}
 .tbl.cmp thead th + th,.tbl.cmp td{border-left:1px solid var(--b1)}
 
