@@ -352,7 +352,9 @@
     }
 
     // Prices: phisys.app's table, the one the payments are checked against (/pay/prices). The page's own stand if it is silent.
-    if (document.querySelector('.tier .price[data-m], .plan .pp')) {
+    // Off until the plans' release (task piano-gratis): the table still holds the old ladder, the pages already show the new one.
+    var PRICES_FROM_SERVER = false;
+    if (PRICES_FROM_SERVER && document.querySelector('.tier .price[data-m], .plan .pp')) {
       fetch('https://phisys.app/pay/prices').then(function (r) { return r.json(); }).then(function (j) {
         if (!j || !j.ok || !j.eur) return;
         var eu = function (n) { return '€' + (n % 1 ? n.toFixed(2) : n.toLocaleString('en-US')); };

@@ -6,11 +6,11 @@
 
   var MAIL = atob('YWJhY29AcGhpc3lzLmFwcA==');  // never whole in the files: harvesters read them
   var PLANS = {
-    novice: { name: 'Novice', m: 0, y: 0 },
-    apprentice: { name: 'Apprentice', m: 34, y: 374 },
-    adept: { name: 'Adept', m: 55, y: 605 },
-    magister: { name: 'Magister', m: 89, y: 979 },
-    doctor: { name: 'Doctor', m: 144, y: 1584 }
+    // the free plan keeps the key "novice" (the payments server's), shown as Apprentice's free year until the release (task piano-gratis)
+    novice: { name: 'Apprentice', m: 0, y: 0 },
+    adept: { name: 'Adept', m: 34, y: 374 },
+    magister: { name: 'Magister', m: 55, y: 605 },
+    doctor: { name: 'Doctor', m: 89, y: 979 }
   };
   // Native USDC (Circle) on each network; the euro price is converted at the rate of the day.
   var NETS = {
@@ -23,6 +23,7 @@
   var PAY_API = 'https://phisys.app/pay/usdc';
   // The referral discount: 15% on every plan, for as long as the buyer subscribes, once the address is confirmed
   var REF_OFF = 0.15, REF = null;
+  var PRICES_FROM_SERVER = false;
   var PRICES_API = 'https://phisys.app/pay/prices';   // the table phisys.app decides with: the page reads the same
   // The rate of the day: ExchangeRate-API's open endpoint (it asks for the credit shown beside the rate),
   // then the ECB reference rate through Frankfurter, which some browsers fail to reach.
@@ -85,7 +86,7 @@
     var s = state(), paid = s.plan !== 'novice', c = cfg();
     var price = euro(s.p.m) + ' a month, or ' + euro(s.p.y) + ' for 12 months, one month free';
     $('co-title').textContent = 'Begin ' + s.p.name;
-    $('co-lede').textContent = !paid ? 'Free: the monthly report, and our indicators, self-optimising strategies and screeners on TradingView'
+    $('co-lede').textContent = !paid ? 'Free for a year: our indicators, self-optimising strategies and screeners on TradingView'
       : s.refOk ? '15% off for life with referral: ' + euro(off(s.p.m)) + ' a month, or ' + euro(off(s.p.y)) + ' for 12 months'
       : s.ref ? 'Referral: 15% off every plan, for as long as you subscribe. Check your address first' : price;
     document.querySelectorAll('#co-plan b[data-m]').forEach(function (b) { b.textContent = b.getAttribute('data-' + s.bill); });
@@ -130,7 +131,8 @@
       ['https://api.country.is/', function (r) { return r.json().then(function (j) { return j.country; }); }],
       ['https://ipapi.co/country/', function (r) { return r.text(); }]
     ];
-    fetch(PRICES_API).then(function (r) { return r.json(); }).then(function (j) {
+    // the server's table still holds the old ladder: read again at the plans' release (task piano-gratis)
+    if (PRICES_FROM_SERVER) fetch(PRICES_API).then(function (r) { return r.json(); }).then(function (j) {
       if (!j || !j.ok || !j.eur) return;
       Object.keys(PLANS).forEach(function (k) {
         var e = j.eur[k]; if (!e || !(e.month > 0) || !(e.year > 0)) return;

@@ -852,6 +852,13 @@ html.zoomed{overflow:hidden}
 @media (min-width:1061px){.tiers .tier .for{min-height:3lh}}
 /* pricing: five plans in a row, a little smaller inside so "Apprentice" and the prices keep to one line */
 .tier .flag{white-space:nowrap}
+/* pricing: five plans in a row share their rows, so names, prices and the "Everything in" lines line up across the cards */
+@media (min-width:1061px){.tiers.five{grid-auto-rows:auto;row-gap:0}.tiers.five .tier{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:12px;align-content:start}.tiers.five .tier .btn{align-self:end}}
+/* pricing: the list stands apart from the price, under a thin line */
+.tiers .tier ul{border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+/* home and phisys: a list price struck through in the plan strip */
+.v4plans .pp s{color:var(--muted);text-decoration-thickness:2px;margin-right:6px}
+@media (min-width:1061px){.tiers.five .tier .btn{white-space:nowrap;padding-inline:10px}}
 @media (min-width:1061px){.tiers.five .tname{font-size:24px}.tiers.five .name{gap:8px}.tiers.five .name .tk{width:34px;flex:none}.v4 .tiers.five .tier .price-sub,.v4 .tiers.five .tier .price-sub.offer span{font-size:12px}.tiers.five .price-sub.offer b{font-size:22px}}
 /* pricing: a list price struck through, the offer beside it (Novice) */
 .price s{color:var(--muted);text-decoration-thickness:3px}
