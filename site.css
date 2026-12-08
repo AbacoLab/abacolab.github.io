@@ -843,6 +843,12 @@ html.zoomed{overflow:hidden}
 /* the beta form: an email field of the usual length, then the two buttons */
 .beta-top .tvform{max-width:none}
 .beta-top .tvform input{flex:0 1 340px}
+/* pricing: the plans' headline a little closer to the beta box */
+.beta-top + .phero{padding-top:clamp(16px,2.5vw,32px)}
+/* pricing: the comparison sits right under "In every plan", no rule between them */
+.v4 .allpaid + details.fold{border-top:0}
+/* pricing: a list price struck through, the offer beside it (Novice) */
+.price s{color:var(--dim);font-size:.55em;font-weight:400;letter-spacing:0;margin-right:12px;text-decoration-thickness:2px}
 @media (max-width:640px){.beta-top .tvform input{flex-basis:100%}}
 /* phisys page: a little more air between manual, algo and book */
 #prove,#run{margin-top:clamp(16px,2.5vw,36px)}
