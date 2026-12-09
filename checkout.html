@@ -21,8 +21,8 @@
 <link rel="stylesheet" href="site.css?v=202612091200">
 <link rel="stylesheet" href="v4.css?v=19">
 <script src="v4.js?v=15" defer></script>
-<script src="site.js?v=202612091000" defer></script>
-<script src="checkout.js?v=202612091200" defer></script>
+<script src="site.js?v=202612091400" defer></script>
+<script src="checkout.js?v=202612091400" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="2d7db150-33e6-42af-9956-b3b92285aff9" data-domains="abaco.phisys.app"></script>
 </head>
 <body class="v4">
@@ -61,7 +61,8 @@
       <fieldset class="co-step">
         <legend><span class="n">1</span>Plan</legend>
         <div class="seg" id="co-plan">
-          <label><input type="radio" name="plan" value="novice"><span>Apprentice<b>€0</b></span></label>
+          <label><input type="radio" name="plan" value="novice"><span>Novice<b>€0</b></span></label>
+          <label><input type="radio" name="plan" value="apprentice"><span>Apprentice<b data-m="€21" data-y="€231">€0</b></span></label>
           <label class="locked" title="Launching soon"><input type="radio" name="plan" value="adept" disabled><span>Adept<b data-m="€34" data-y="€374">€34</b></span></label>
           <label class="locked" title="Launching soon"><input type="radio" name="plan" value="magister" disabled><span>Magister<b data-m="€55" data-y="€605">€55</b></span></label>
           <label class="locked" title="Launching soon"><input type="radio" name="plan" value="doctor" disabled><span>Doctor<b data-m="€89" data-y="€979">€89</b></span></label>
@@ -77,9 +78,9 @@
         <div class="fields">
           <label class="fld"><span>Email, where the licence key goes</span><input id="co-email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
           <label class="fld" id="co-country-row"><span>Country you live in</span><select id="co-country" autocomplete="country" required><option value="">Choose your country</option></select></label>
-          <label class="fld"><span>TradingView username</span><input id="co-tv" type="text" autocomplete="off" spellcheck="false" placeholder="for our invite-only scripts"></label>
+          <label class="fld" hidden><span>TradingView username</span><input id="co-tv" type="text" autocomplete="off" spellcheck="false" placeholder="for our invite-only scripts"></label>
         </div>
-        <p class="small">Our indicators, self-optimising strategies and screeners on TradingView are free for a year if you sign up by 31 January: we add your username to the invite-only scripts</p>
+        <p class="small" id="co-free-note">Your licence code arrives by email. No card, nothing to cancel.</p>
         <label class="check" id="co-ref-row"><input type="checkbox" id="co-ref"><span>I opened my Hyperliquid account through the <a href="https://app.hyperliquid.xyz/join/PHISYS" target="_blank" rel="noopener">Abaco referral link</a>: 15% off every plan, for life</span></label>
         <label class="fld" id="co-addr-row" hidden><span>The Hyperliquid address you opened with our link</span><input id="co-addr" type="text" autocomplete="off" spellcheck="false" placeholder="0x…"></label>
         <label class="check" id="co-terms-row"><input type="checkbox" id="co-terms" required><span>I have read and accept the <a href="legal.html" target="_blank" rel="noopener">Legal page</a>.<span id="co-terms-pay" hidden> I ask to start Phisys now.</span></span></label>

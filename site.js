@@ -394,7 +394,7 @@
         });
         document.querySelectorAll('a[data-plan]').forEach(function (a) {
           var p = a.getAttribute('data-plan');
-          a.setAttribute('href', 'checkout.html?plan=' + p + (p === 'novice' ? '' : '&bill=' + mode));
+          a.setAttribute('href', 'checkout.html?plan=' + p + (p === 'novice' || p === 'apprentice' ? '' : '&bill=' + mode));
         });
       };
       bm.addEventListener('click', function () { set('m'); });

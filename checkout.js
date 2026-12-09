@@ -6,8 +6,8 @@
 
   var MAIL = atob('YWJhY29AcGhpc3lzLmFwcA==');  // never whole in the files: harvesters read them
   var PLANS = {
-    // the free plan keeps the key "novice" (the payments server's), shown as Apprentice's free year until the release (task piano-gratis)
-    novice: { name: 'Apprentice', m: 0, y: 0 },
+    novice: { name: 'Novice', m: 0, y: 0 },
+    apprentice: { name: 'Apprentice', m: 21, y: 231 },
     adept: { name: 'Adept', m: 34, y: 374 },
     magister: { name: 'Magister', m: 55, y: 605 },
     doctor: { name: 'Doctor', m: 89, y: 979 }
@@ -23,6 +23,10 @@
   var PAY_API = 'https://phisys.app/pay/usdc';
   // The referral discount: 15% on every plan, for as long as the buyer subscribes, once the address is confirmed
   var REF_OFF = 0.15, REF = null;
+  // The free plans (task piano-gratis, 9 December 2026): Novice for good, Apprentice free for a year to whoever signs up by
+  // FREE_UNTIL. phisys.app makes the licence and Brevo sends its code (`edge.mjs`, `/free/join`), which keeps the same date
+  var FREE_API = 'https://phisys.app/free/join', FREE_UNTIL = '2027-01-31';
+  function free(plan) { return plan === 'novice' || (plan === 'apprentice' && new Date().toISOString().slice(0, 10) <= FREE_UNTIL); }
   var PRICES_FROM_SERVER = false;
   var PRICES_API = 'https://phisys.app/pay/prices';   // the table phisys.app decides with: the page reads the same
   // The rate of the day: ExchangeRate-API's open endpoint (it asks for the credit shown beside the rate),
@@ -60,7 +64,7 @@
     var n = +(radio('months') || (bill === 'y' ? 12 : 1));
     var p = PLANS[plan];
     var eur = n === 12 ? p.y : p.m * n;
-    var ref = plan !== 'novice' && $('co-ref').checked, addr = ($('co-addr').value || '').trim().toLowerCase();
+    var ref = !free(plan) && $('co-ref').checked, addr = ($('co-addr').value || '').trim().toLowerCase();
     var refOk = ref && REF !== null && REF === addr;
     if (refOk) eur = Math.round(eur * (1 - REF_OFF) * 100) / 100;
     return {
@@ -83,22 +87,30 @@
   }
 
   function render() {
-    var s = state(), paid = s.plan !== 'novice', c = cfg();
+    var s = state(), paid = !free(s.plan), c = cfg();
     var price = euro(s.p.m) + ' a month, or ' + euro(s.p.y) + ' for 12 months, one month free';
     $('co-title').textContent = 'Begin ' + s.p.name;
-    $('co-lede').textContent = !paid ? 'Free for a year: our indicators, self-optimising strategies and screeners on TradingView'
+    $('co-lede').textContent = s.plan === 'novice' ? 'Free, for good: the chart, orders through your executor, paper, alerts, the journal and the assistant'
+      : !paid ? 'Free for a year if you sign up by 31 January: everything in Novice, and our invite-only scripts on TradingView'
       : s.refOk ? '15% off for life with referral: ' + euro(off(s.p.m)) + ' a month, or ' + euro(off(s.p.y)) + ' for 12 months'
       : s.ref ? 'Referral: 15% off every plan, for as long as you subscribe. Check your address first' : price;
-    document.querySelectorAll('#co-plan b[data-m]').forEach(function (b) { b.textContent = b.getAttribute('data-' + s.bill); });
+    document.querySelectorAll('#co-plan b[data-m]').forEach(function (b) {
+      var k = b.parentNode.parentNode.querySelector('input').value;
+      b.textContent = free(k) ? '€0' : b.getAttribute('data-' + s.bill);
+    });
     $('co-bill').hidden = true;   // one payment for 1, 3 or 12 months: the months pick the price
     $('co-ref-row').hidden = !paid;
     $('co-terms-pay').hidden = !paid;
-    $('co-terms-row').hidden = !paid;   // Novice confirms by email: no box, no country
+    $('co-terms-row').hidden = !paid;   // a free plan: the email alone, no box, no country
     $('co-country-row').hidden = !paid;
     $('co-addr-row').hidden = !s.ref;
     $('co-pay').hidden = !paid || (s.ref && !s.refOk);
     $('co-go').hidden = paid && (!s.ref || s.refOk);
-    $('co-free').textContent = paid ? 'Check my referral' : 'Subscribe';
+    $('co-free').textContent = paid ? 'Check my referral' : 'Get my licence';
+    $('co-free-note').textContent = s.plan === 'apprentice' && !paid
+      ? 'Your licence code arrives by email. To open our scripts on TradingView, give us your username after, in the email or in Phisys › Settings.'
+      : 'Your licence code arrives by email. No card, nothing to cancel.';
+    $('co-free-note').hidden = paid;
     $('co-usdc').textContent = s.cents !== null ? usdc(s.cents) : euro(s.eur) + ' at the day’s rate';
     $('co-eur').textContent = euro(s.eur) + ' for ' + months(s.months) + ', total to pay';
     var rt = $('co-rate');
@@ -154,7 +166,7 @@
     })(0);
   }
   function needCountry() {
-    if (state().plan === 'novice') return true;
+    if (free(state().plan)) return true;
     var el = $('co-country'), ok = !!el.value;
     el.setAttribute('aria-invalid', ok ? 'false' : 'true');
     if (!ok) { say('Choose the country you live in.'); el.focus(); }
@@ -168,14 +180,14 @@
     return ok && needCountry() && needTerms();
   }
   function needTerms() {
-    if (state().plan === 'novice') return true;
+    if (free(state().plan)) return true;
     var el = $('co-terms'), ok = el.checked;
     if (!ok) { say('Tick the box to accept the Legal page first.'); el.focus(); }
     return ok;
   }
   function lines(s, extra) {
     var out = ['Plan: ' + s.p.name];
-    if (s.plan !== 'novice') out.push('Billing: ' + (s.bill === 'y' ? 'yearly' : 'monthly'));
+    if (!free(s.plan)) out.push('Billing: ' + (s.bill === 'y' ? 'yearly' : 'monthly'));
     var c = $('co-country').value;
     out.push('Email: ' + email(), 'Country: ' + countryName(c) + ' (' + c + ')',
              'Country of the connection: ' + (seen ? countryName(seen) + ' (' + seen + ')' + (seen === c ? ', matches' : ', differs') : 'not available'),
@@ -330,12 +342,20 @@
 
   function freeStart() {
     var s = state();
-    if (s.plan === 'novice') {
-      // Novice is the monthly report: the same list, the same confirmation email; the TradingView username rides along
-      var tv = $('co-tv').value.trim();
-      if (!tv) { say('Write your TradingView username: Apprentice is our invite-only scripts there.'); $('co-tv').focus(); return; }
-      if (window.abacoSubscribe) window.abacoSubscribe($('co-email'), $('co-status'), 'novice', { TV_USERNAME: tv },
-        'Almost there: check your inbox and click the link to confirm. Access to the invite-only scripts follows for ' + tv + '.', window.abacoNovice);
+    if (free(s.plan)) {
+      // the email alone: the TradingView username is asked later, in the licence's email and in Phisys › Settings
+      var from = '';
+      try { from = new URLSearchParams(location.search).get('from') || sessionStorage.getItem('abaco-from') || ''; } catch (e) { /* counting is optional */ }
+      $('co-status').classList.remove('hit');
+      say('Making your licence…');
+      fetch(FREE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: email().toLowerCase(), plan: s.plan, from: from }) })
+        .then(function (r) { return r.json(); }).then(function (j) {
+          if (!j || !j.ok) { say((j && j.error) || 'It did not go through. Try again in a minute.'); return; }
+          say('Done: your ' + s.p.name + ' licence code is on its way to ' + email() + '. Check your inbox (and spam), then open phisys.app.');
+          $('co-status').classList.add('hit');
+          try { if (window.umami) window.umami.track('free', { plan: s.plan, from: from || 'checkout' }); } catch (e) { /* counting is optional */ }
+        }).catch(function () { say('It did not go through. Try again in a minute.'); });
       return;
     }
     var el = $('co-addr'), a = el.value.trim();
@@ -386,8 +406,8 @@
     fillCountries();
     lookCountry();
     var bill = q.get('bill') === 'y' ? 'y' : 'm';
-    // the paid plans are launching soon: whatever the link says, the page opens on Novice
-    setRadio('plan', 'novice');
+    // the paid plans are launching soon: the link's plan when it is a free one, else Novice
+    setRadio('plan', free(q.get('plan')) ? q.get('plan') : 'novice');
     setRadio('bill', bill);
     setRadio('months', bill === 'y' ? '12' : '1');
     // a renewal reminder links here with the plan, the months and the email filled in
