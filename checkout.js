@@ -108,8 +108,8 @@
     $('co-go').hidden = paid && (!s.ref || s.refOk);
     $('co-free').textContent = paid ? 'Check my referral' : 'Get my licence';
     $('co-free-note').textContent = s.plan === 'apprentice' && !paid
-      ? 'Your licence code arrives by email. To open our scripts on TradingView, give us your username after, in the email or in Phisys › Settings.'
-      : 'Your licence code arrives by email. No card, nothing to cancel.';
+      ? 'Your link to Phisys arrives by email. To open our scripts on TradingView, give us your username after, in the email or in Phisys › Settings.'
+      : 'Your link to Phisys arrives by email. No card, nothing to cancel.';
     $('co-free-note').hidden = paid;
     $('co-usdc').textContent = s.cents !== null ? usdc(s.cents) : euro(s.eur) + ' at the day’s rate';
     $('co-eur').textContent = euro(s.eur) + ' for ' + months(s.months) + ', total to pay';
@@ -302,7 +302,7 @@
       .then(function (x) {
         if (x.code === 202 && tries < 18) { setTimeout(function () { claim(tx, tries + 1); }, 10000); return; }
         if (x.j && x.j.ok) {
-          say(x.j.message || ('Paid. Your licence code is on its way to ' + email() + '.'), tx.url);
+          say(x.j.message || ('Paid. Your link to Phisys is on its way to ' + email() + '.'), tx.url);
           $('co-status').classList.add('hit');
           try { if (window.umami) window.umami.track('paid', { plan: s.plan, months: s.months }); } catch (e) {}
           return;
@@ -352,7 +352,7 @@
                         body: JSON.stringify({ email: email().toLowerCase(), plan: s.plan, from: from }) })
         .then(function (r) { return r.json(); }).then(function (j) {
           if (!j || !j.ok) { say((j && j.error) || 'It did not go through. Try again in a minute.'); return; }
-          say('Done: your ' + s.p.name + ' licence code is on its way to ' + email() + '. Check your inbox (and spam), then open phisys.app.');
+          say('Done: your ' + s.p.name + ' link to Phisys is on its way to ' + email() + '. Check your inbox (and spam), then open it.');
           $('co-status').classList.add('hit');
           try { if (window.umami) window.umami.track('free', { plan: s.plan, from: from || 'checkout' }); } catch (e) { /* counting is optional */ }
         }).catch(function () { say('It did not go through. Try again in a minute.'); });
@@ -445,7 +445,7 @@
       var s = lastTx.s;
       mail('USDC receipt: ' + s.p.name + ', ' + months(s.months),
            lines(s, ['Months: ' + s.months, 'Network: ' + s.net.name, 'Amount: ' + usdc(s.cents), 'Transaction: ' + lastTx.url]),
-           'Sent: we check the transfer and your licence code reaches ' + email() + '.');
+           'Sent: we check the transfer and your link to Phisys reaches ' + email() + '.');
     });
     render();
 

@@ -246,7 +246,7 @@
             body: JSON.stringify({ email: who, tv: tvIn ? tvIn.value.trim() : '', website: trap ? trap.value : '', from: from }) })
             .then(function (r) { return r.json(); }).then(function (j) {
               if (!j || !j.ok) { say((j && j.error) || 'It did not go through. Try again in a minute.', 'miss'); return; }
-              say('Done: your licence code is on its way to ' + who + '. Check your inbox (and spam) and open phisys.app.', 'hit');
+              say('Done: your link to Phisys is on its way to ' + who + '. Check your inbox (and spam) and open it.', 'hit');
               try { if (window.umami) window.umami.track('beta', { from: from || 'pricing' }); } catch (e) { /* counting is optional */ }
             }).catch(function () { say('It did not go through. Try again in a minute.', 'miss'); });
           return;
