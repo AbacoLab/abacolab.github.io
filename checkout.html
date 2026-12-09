@@ -21,8 +21,8 @@
 <link rel="stylesheet" href="site.css?v=202612091200">
 <link rel="stylesheet" href="v4.css?v=19">
 <script src="v4.js?v=15" defer></script>
-<script src="site.js?v=202612091400" defer></script>
-<script src="checkout.js?v=202612091400" defer></script>
+<script src="site.js?v=202612091700" defer></script>
+<script src="checkout.js?v=202612091700" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="2d7db150-33e6-42af-9956-b3b92285aff9" data-domains="abaco.phisys.app"></script>
 </head>
 <body class="v4">
@@ -63,9 +63,9 @@
         <div class="seg" id="co-plan">
           <label><input type="radio" name="plan" value="novice"><span>Novice<b>€0</b></span></label>
           <label><input type="radio" name="plan" value="apprentice"><span>Apprentice<b data-m="€21" data-y="€231">€0</b></span></label>
-          <label class="locked" title="Launching soon"><input type="radio" name="plan" value="adept" disabled><span>Adept<b data-m="€34" data-y="€374">€34</b></span></label>
-          <label class="locked" title="Launching soon"><input type="radio" name="plan" value="magister" disabled><span>Magister<b data-m="€55" data-y="€605">€55</b></span></label>
-          <label class="locked" title="Launching soon"><input type="radio" name="plan" value="doctor" disabled><span>Doctor<b data-m="€89" data-y="€979">€89</b></span></label>
+          <label><input type="radio" name="plan" value="adept"><span>Adept<b data-m="€34" data-y="€374">€34</b></span></label>
+          <label><input type="radio" name="plan" value="magister"><span>Magister<b data-m="€55" data-y="€605">€55</b></span></label>
+          <label><input type="radio" name="plan" value="doctor"><span>Doctor<b data-m="€89" data-y="€979">€89</b></span></label>
         </div>
         <div class="seg" id="co-bill">
           <label><input type="radio" name="bill" value="m"><span>Monthly</span></label>
@@ -129,7 +129,7 @@
   </div>
 </section>
 <!-- The Stripe Payment Links (one per plan and billing) and the USDC address, the same on Arbitrum and Base. -->
-<script type="application/json" id="pay-config">{"usdc_to": "0x287B4e0a3f613DA6Ea4ac8B51860c09A15a002bC", "stripe": {"apprentice": {"m": "https://buy.stripe.com/aFa3cueIVfwpbiQb4gco000", "y": "https://buy.stripe.com/14A9AS44hfwpcmU7S4co001"}, "adept": {"m": "https://buy.stripe.com/28E14m30dckddqY7S4co002", "y": "https://buy.stripe.com/8x2bJ01W9ac5aeMegsco003"}, "magister": {"m": "https://buy.stripe.com/9B6aEW30d4RLcmUdcoco004", "y": "https://buy.stripe.com/6oU9AS1W9ckdfz6c8kco005"}, "doctor": {"m": "https://buy.stripe.com/fZu3cucAN981gDa3BOco006", "y": "https://buy.stripe.com/8x2eVcfMZ9811Ig4FSco007"}}, "stripe_ref": {"apprentice": {"m": "https://buy.stripe.com/28E28q9oBbg90Ecfkwco00g", "y": "https://buy.stripe.com/fZu5kCbwJ5VP86E3BOco00h"}, "adept": {"m": "https://buy.stripe.com/3cI9AS30dac52Mkegsco00i", "y": "https://buy.stripe.com/28E4gy8kxdoh2Mk3BOco00j"}, "magister": {"m": "https://buy.stripe.com/cNi8wO58leslgDadcoco00k", "y": "https://buy.stripe.com/8x2cN4eIV9814Us6O0co00l"}, "doctor": {"m": "https://buy.stripe.com/fZu14m8kxckdgDa6O0co00m", "y": "https://buy.stripe.com/eVq00i30dbg95Ywa0cco00n"}}}</script>
+<script type="application/json" id="pay-config">{"usdc_to": "0x287B4e0a3f613DA6Ea4ac8B51860c09A15a002bC", "stripe": {"apprentice": {"m": "https://buy.stripe.com/5kQ00i58lckd86E7S4co00o", "y": "https://buy.stripe.com/cNi00i8kxdohgDaa0cco00q"}, "adept": {"m": "https://buy.stripe.com/6oU9ASgR39812Mk7S4co00s", "y": "https://buy.stripe.com/7sY3cu30d1Fz1Igegsco00u"}, "magister": {"m": "https://buy.stripe.com/cNibJ030d1FzaeMegsco00w", "y": "https://buy.stripe.com/fZucN4dER9812Mk0pCco00y"}, "doctor": {"m": "https://buy.stripe.com/aFabJ09oB0Bv5Yw6O0co00A", "y": "https://buy.stripe.com/14A7sK9oB6ZTbiQdcoco00C"}}, "stripe_ref": {"apprentice": {"m": "https://buy.stripe.com/8x2bJ09oB981gDa2xKco00p", "y": "https://buy.stripe.com/7sY3cubwJckdgDa4FSco00r"}, "adept": {"m": "https://buy.stripe.com/00w00ifMZdohfz66O0co00t", "y": "https://buy.stripe.com/00w28qbwJesl86E4FSco00v"}, "magister": {"m": "https://buy.stripe.com/dRm14masF98186E7S4co00x", "y": "https://buy.stripe.com/8x2fZg58ldohev2goAco00z"}, "doctor": {"m": "https://buy.stripe.com/fZueVc1W9doh72A0pCco00B", "y": "https://buy.stripe.com/4gM9AScANfwpdqY3BOco00D"}}}</script>
 </main>
 <footer>
   <div class="foot-bar">

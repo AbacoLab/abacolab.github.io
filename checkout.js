@@ -27,7 +27,7 @@
   // FREE_UNTIL. phisys.app makes the licence and Brevo sends its code (`edge.mjs`, `/free/join`), which keeps the same date
   var FREE_API = 'https://phisys.app/free/join', FREE_UNTIL = '2027-01-31';
   function free(plan) { return plan === 'novice' || (plan === 'apprentice' && new Date().toISOString().slice(0, 10) <= FREE_UNTIL); }
-  var PRICES_FROM_SERVER = false;
+  var PRICES_FROM_SERVER = true;
   var PRICES_API = 'https://phisys.app/pay/prices';   // the table phisys.app decides with: the page reads the same
   // The rate of the day: ExchangeRate-API's open endpoint (it asks for the credit shown beside the rate),
   // then the ECB reference rate through Frankfurter, which some browsers fail to reach.
@@ -143,7 +143,7 @@
       ['https://api.country.is/', function (r) { return r.json().then(function (j) { return j.country; }); }],
       ['https://ipapi.co/country/', function (r) { return r.text(); }]
     ];
-    // the server's table still holds the old ladder: read again at the plans' release (task piano-gratis)
+    // the table phisys.app checks the payments against (the five plans since 9 December 2026, task piano-gratis)
     if (PRICES_FROM_SERVER) fetch(PRICES_API).then(function (r) { return r.json(); }).then(function (j) {
       if (!j || !j.ok || !j.eur) return;
       Object.keys(PLANS).forEach(function (k) {
@@ -406,8 +406,8 @@
     fillCountries();
     lookCountry();
     var bill = q.get('bill') === 'y' ? 'y' : 'm';
-    // the paid plans are launching soon: the link's plan when it is a free one, else Novice
-    setRadio('plan', free(q.get('plan')) ? q.get('plan') : 'novice');
+    // the link's plan, else Novice
+    setRadio('plan', PLANS[q.get('plan')] ? q.get('plan') : 'novice');
     setRadio('bill', bill);
     setRadio('months', bill === 'y' ? '12' : '1');
     // a renewal reminder links here with the plan, the months and the email filled in

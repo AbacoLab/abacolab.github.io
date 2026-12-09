@@ -352,8 +352,8 @@
     }
 
     // Prices: phisys.app's table, the one the payments are checked against (/pay/prices). The page's own stand if it is silent.
-    // Off until the plans' release (task piano-gratis): the table still holds the old ladder, the pages already show the new one.
-    var PRICES_FROM_SERVER = false;
+    // On since the plans' release (9 December 2026, task piano-gratis); a free plan's price stays the page's.
+    var PRICES_FROM_SERVER = true;
     if (PRICES_FROM_SERVER && document.querySelector('.tier .price[data-m], .plan .pp')) {
       fetch('https://phisys.app/pay/prices').then(function (r) { return r.json(); }).then(function (j) {
         if (!j || !j.ok || !j.eur) return;
