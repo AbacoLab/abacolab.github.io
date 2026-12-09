@@ -65,6 +65,8 @@ h1 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;let
 .plan b{display:block;font-weight:600;font-size:26px;letter-spacing:-.02em}
 .plan span{font:500 20px/1.4 "Geist Mono",ui-monospace,monospace;color:#e07c4e}
 .plan small{font-size:15px;color:#a8abb2}
+.plan s{color:#a8abb2;text-decoration-thickness:1px}
+.plan em{font-style:normal;font-size:17px;font-weight:500;color:#ece8df}
 .plan.wide{grid-column:1/3}
 """
 
@@ -111,13 +113,19 @@ def page_parts(key):
 
 
 def plans():
-    """The plans of pricing.html: name, monthly price, and the one the page marks."""
+    """The plans of pricing.html: name, monthly price (struck through, with its offer, when the page strikes it), the one the page marks."""
     s = read("pricing.html")
     out = []
     for m in re.finditer(r'<article id="\w+" class="tier([^"]*)">(.*?)</article>', s, re.S):
         name = re.search(r'class="tname">([^<]+)<', m.group(2)).group(1).strip()
-        price = re.search(r'<div class="price"[^>]*>([^<]+)', m.group(2)).group(1).strip()
-        out.append((name, price, "cu" in m.group(1).split()))
+        box = re.search(r'<div class="price"[^>]*>(.*?)</div>', m.group(2), re.S)
+        if not box:
+            raise SystemExit(f"pricing.html: {name} has no price")
+        amount = re.split(r"<small\b", box.group(1))[0]          # «€34<small>/ month</small>» or «<s>€21</s><small>…»
+        price = re.sub(r"<[^>]+>", "", amount).strip()
+        offer = re.search(r'class="price-sub offer"[^>]*>\s*<b>([^<]+)</b>', m.group(2))
+        out.append({"name": name, "price": price, "struck": "<s>" in amount, "offer": offer.group(1).strip() if offer else "",
+                    "on": "cu" in m.group(1).split()})
     if len(out) < 2:
         raise SystemExit("pricing.html: the plans were not found")
     return out
@@ -129,8 +137,10 @@ def card_html(key):
     pic = c["picture"]
     if pic == "plans":
         right = '<div class="plans">' + "".join(
-            f'<div class="plan{" on" if on else ""}{" wide" if i == 0 else ""}"><b>{html.escape(name)}</b>'
-            f'<span>{html.escape(price)}</span> <small>/ month</small></div>' for i, (name, price, on) in enumerate(plans())) + "</div>"
+            f'<div class="plan{" on" if p["on"] else ""}{" wide" if i == 0 else ""}"><b>{html.escape(p["name"])}</b>'
+            + (f'<span><s>{html.escape(p["price"])}</s></span> <em>{html.escape(p["offer"])}</em>' if p["struck"] and p["offer"] else
+               f'<span>{html.escape(p["price"])}</span> <small>/ month</small>') + '</div>'
+            for i, p in enumerate(plans())) + "</div>"
         cols = "1fr 0.9fr"
     else:
         src = "/__og/live.png" if pic == "live" else "/" + pic
