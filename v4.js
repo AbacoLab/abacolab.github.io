@@ -22,7 +22,7 @@
 
   var demo = document.querySelector('.demo');
   if (!demo) return;
-  var tabs = [].slice.call(demo.querySelectorAll('[role="tab"]')), MS = 7000, timer = null, hover = false, seen = true, at = 0;
+  var tabs = [].slice.call(demo.querySelectorAll('[role="tab"]')), MS = 12000, timer = null, hover = false, seen = true, at = 0;
   demo.style.setProperty('--tab-ms', MS + 'ms');
   if (still) demo.classList.add('still');
   function show(i, focus) {
