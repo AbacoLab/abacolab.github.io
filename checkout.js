@@ -106,7 +106,7 @@
     $('co-addr-row').hidden = !s.ref;
     $('co-pay').hidden = !paid || (s.ref && !s.refOk);
     $('co-go').hidden = paid && (!s.ref || s.refOk);
-    $('co-free').textContent = paid ? 'Check my referral' : 'Get my licence';
+    $('co-free').textContent = paid ? 'Check my referral' : 'Send my link';
     $('co-free-note').textContent = s.plan === 'apprentice' && !paid
       ? 'Your link to Phisys arrives by email. To open our scripts on TradingView, give us your username after, in the email or in Phisys › Settings.'
       : 'Your link to Phisys arrives by email. No card, nothing to cancel.';
@@ -176,7 +176,7 @@
   function needEmail() {
     var el = $('co-email'), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email());
     el.setAttribute('aria-invalid', ok ? 'false' : 'true');
-    if (!ok) { say('Write your email first: the licence key goes there.'); el.focus(); }
+    if (!ok) { say('Write your email first: your link to Phisys goes there.'); el.focus(); }
     return ok && needCountry() && needTerms();
   }
   function needTerms() {
@@ -286,7 +286,7 @@
   }
   function noSig(tx, why) {
     $('co-receipt').hidden = false;
-    say((why || 'Without the wallet’s signature we cannot match the payment to you.') + ' Send us the receipt and the licence key follows.', tx.url);
+    say((why || 'Without the wallet’s signature we cannot match the payment to you.') + ' Send us the receipt and your link to Phisys follows.', tx.url);
   }
 
   // The transfer, handed to phisys.app: it waits for the block, checks address, network and amount, and answers
@@ -312,7 +312,7 @@
       .catch(function (e) {
         $('co-receipt').hidden = false;
         say('Sent: ' + usdc(s.cents) + ' on ' + s.net.name + '. ' + (e && e.message && e.message !== 'Failed to fetch' && e.message !== 'not checked' ? e.message + ' ' : '') +
-            'Send us the receipt and the licence key follows.', tx.url);
+            'Send us the receipt and your link to Phisys follows.', tx.url);
       });
   }
 
@@ -347,7 +347,7 @@
       var from = '';
       try { from = new URLSearchParams(location.search).get('from') || sessionStorage.getItem('abaco-from') || ''; } catch (e) { /* counting is optional */ }
       $('co-status').classList.remove('hit');
-      say('Making your licence…');
+      say('Sending your link…');
       fetch(FREE_API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ email: email().toLowerCase(), plan: s.plan, from: from }) })
         .then(function (r) { return r.json(); }).then(function (j) {
@@ -399,7 +399,7 @@
     var q = new URLSearchParams(location.search);
     if (q.get('paid') === 'card') {
       $('co-title').textContent = 'Thank you';
-      $('co-lede').textContent = 'Your licence key arrives by email. Look in the spam folder too.';
+      $('co-lede').textContent = 'Your link to Phisys arrives by email. Look in the spam folder too.';
       $('co').hidden = true;
       return;
     }

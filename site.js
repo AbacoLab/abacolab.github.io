@@ -241,7 +241,7 @@
           // The channel of the link the visitor came by (`?from=tg`, `x`, `dm`…), kept for the visit: the seat is counted by it
           var from = '';
           try { from = new URLSearchParams(location.search).get('from') || sessionStorage.getItem('abaco-from') || ''; } catch (e) { /* counting is optional */ }
-          say('Making your licence…');
+          say('Sending your link…');
           fetch('https://phisys.app/beta/join', { method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email: who, tv: tvIn ? tvIn.value.trim() : '', website: trap ? trap.value : '', from: from }) })
             .then(function (r) { return r.json(); }).then(function (j) {
