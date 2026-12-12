@@ -356,3 +356,36 @@ body.v4:has(main form[data-mock="home-status"], main form[data-mock="notes-statu
 .v4 .splat small{flex-basis:100%}
 @media (max-width:520px){.v4 .ptabs button{padding:9px 13px;font-size:14px}}
 .v4 .phero .splat + .boosts{margin-top:0}
+
+/* ⛔ EVERY TEXT ON A GROUND, EVERY GROUND SLIGHTLY SEE-THROUGH (Gio, 12 December 2026: «check that every text has a ground,
+   Questions in pricing floats», «every ground slightly transparent»). Each section's column is a panel over the moving field,
+   the cards stay cards inside it; panels, cards and deep boxes let the field show a little through. One rule, every page. */
+body.v4{--glass:rgba(27,29,34,.76);--card:rgba(34,37,43,.86);--deep:rgba(23,25,29,.86)}
+.v4 main > section > .wrap,.v4 main > section.wrap,.v4 main > .wrap{background:var(--glass);border-radius:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.045);padding-block:clamp(26px,3.6vw,48px)}
+.v4 main > section > .wrap + .wrap{margin-top:16px}
+.v4 main > section > .wrap:has(> .demo:only-child){background:none;box-shadow:none;padding-block:0}
+@media (max-width:640px){.v4 main > section > .wrap,.v4 main > section.wrap,.v4 main > .wrap{border-radius:18px;width:calc(100% - 16px)}}
+
+/* Every feature, plan by plan: its own section, a heading of its own and a key to open the table (Gio, 12 December 2026:
+   «it gets lost, take it apart from In every plan»); the labels short, what each one is under its «?» */
+.v4 .cmpsec .sec-head{margin-bottom:20px}
+.v4 details.cmpfold{border:0}
+.v4 details.cmpfold > summary{display:inline-flex;align-items:center;gap:10px;width:fit-content;padding:11px 20px;border-radius:999px;
+  box-shadow:inset 0 0 0 1px var(--cu-line);color:var(--fg);font:500 15px/1.2 var(--sans);cursor:pointer;transition:background .2s}
+.v4 details.cmpfold > summary:hover{background:rgba(224,124,78,.12)}
+.v4 details.cmpfold > summary::after{font-size:20px}
+.v4 details.cmpfold .close-it,.v4 details.cmpfold[open] .open-it{display:none}
+.v4 details.cmpfold[open] .close-it{display:inline}
+.v4 details.cmpfold[open] > summary{margin-bottom:22px}
+.v4 .tbl.cmp{overflow:visible}
+.v4 .tbl.cmp table{min-width:0}
+.v4 .tbl.cmp thead th:first-child{width:24%}
+.v4 .tbl.cmp tbody th{position:relative;white-space:nowrap}
+.v4 .tbl.cmp .tip{display:inline-grid;place-items:center;width:17px;height:17px;margin-left:8px;padding:0;border:0;border-radius:50%;
+  vertical-align:1px;background:rgba(236,232,223,.1);color:var(--muted);font:600 11px/1 var(--sans);cursor:help}
+.v4 .tbl.cmp .tip:hover,.v4 .tbl.cmp .tip:focus-visible{background:var(--cu);color:#1b1d22;outline:0}
+.v4 .tbl.cmp .tip::after{content:attr(data-tip);position:absolute;z-index:5;left:10px;top:calc(100% - 4px);width:min(340px,80vw);padding:12px 14px;
+  border-radius:12px;background:#2a2d34;box-shadow:0 0 0 1px var(--line),0 18px 40px -12px rgba(0,0,0,.7);color:var(--fg);
+  font:400 14px/1.5 var(--sans);letter-spacing:0;text-align:left;white-space:normal;text-transform:none;opacity:0;visibility:hidden;transition:opacity .15s}
+.v4 .tbl.cmp .tip:hover::after,.v4 .tbl.cmp .tip:focus::after{opacity:1;visibility:visible}
+@media (max-width:900px){.v4 .tbl.cmp{overflow-x:auto}.v4 .tbl.cmp table{min-width:760px}.v4 .tbl.cmp .tip::after{top:auto;bottom:calc(100% - 4px)}}
