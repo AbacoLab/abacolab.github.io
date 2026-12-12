@@ -389,3 +389,10 @@ body.v4{--glass:rgba(27,29,34,.76);--card:rgba(34,37,43,.86);--deep:rgba(23,25,2
   font:400 14px/1.5 var(--sans);letter-spacing:0;text-align:left;white-space:normal;text-transform:none;opacity:0;visibility:hidden;transition:opacity .15s}
 .v4 .tbl.cmp .tip:hover::after,.v4 .tbl.cmp .tip:focus::after{opacity:1;visibility:visible}
 @media (max-width:900px){.v4 .tbl.cmp{overflow-x:auto}.v4 .tbl.cmp table{min-width:760px}.v4 .tbl.cmp .tip::after{top:auto;bottom:calc(100% - 4px)}}
+
+/* Pricing (Gio, 12 December 2026): every plan's key leads to the beta, Apprentice's is grey; the beta's panel as airy under its
+   form as above its title, and apart from the plans' panel */
+.v4 .v4plans .btn.off,.v4 .btn.off{opacity:.4;cursor:not-allowed;pointer-events:none;filter:grayscale(1)}
+.v4 .beta-top{padding-bottom:clamp(28px,4vw,56px)}
+.v4 .beta-top .tvask{margin-bottom:0}
+.v4 .beta-top .status:empty{display:none}
