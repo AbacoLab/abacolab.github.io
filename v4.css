@@ -396,3 +396,7 @@ body.v4{--glass:rgba(27,29,34,.76);--card:rgba(34,37,43,.86);--deep:rgba(23,25,2
 .v4 .beta-top{padding-bottom:clamp(28px,4vw,56px)}
 .v4 .beta-top .tvask{margin-bottom:0}
 .v4 .beta-top .status:empty{display:none}
+/* the plans' title, the plans and the table in one panel (Gio, 12 December 2026: «attach From Novice to Doctor to the plans and the table») */
+.v4 .plansblock{padding-top:0}
+.v4 .plansblock .phero{padding-block:0 clamp(24px,3vw,40px)}
+.v4 .plansblock .cmphead{margin-top:clamp(48px,6vw,80px)}
