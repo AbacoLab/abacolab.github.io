@@ -402,3 +402,9 @@ body.v4{--glass:rgba(27,29,34,.76);--card:rgba(34,37,43,.86);--deep:rgba(23,25,2
 .v4 .plansblock .cmphead{margin-top:clamp(48px,6vw,80px)}
 /* Apprentice: «if you sign up by 31 January» on the builder fee's line of the other plans, «Free for a year» under it */
 .v4 .tiers .price-sub.offer{margin-top:-4px;gap:4px}
+/* the table's corners: with the tips the box no longer clips (overflow visible), so the corner cells carry the rounding themselves */
+.v4 .tbl.cmp table{border-collapse:separate;border-spacing:0}
+.v4 .tbl.cmp thead th:first-child{border-top-left-radius:15px}
+.v4 .tbl.cmp thead th:last-child{border-top-right-radius:15px}
+.v4 .tbl.cmp tbody tr:last-child > :first-child{border-bottom-left-radius:15px}
+.v4 .tbl.cmp tbody tr:last-child > :last-child{border-bottom-right-radius:15px}
