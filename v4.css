@@ -408,3 +408,7 @@ body.v4{--glass:rgba(27,29,34,.76);--card:rgba(34,37,43,.86);--deep:rgba(23,25,2
 .v4 .tbl.cmp thead th:last-child{border-top-right-radius:15px}
 .v4 .tbl.cmp tbody tr:last-child > :first-child{border-bottom-left-radius:15px}
 .v4 .tbl.cmp tbody tr:last-child > :last-child{border-bottom-right-radius:15px}
+/* every «?» at the right edge of its cell (Gio, 13 December 2026); the tip stays anchored to the cell, and a cell's tip opens leftwards */
+.v4 .tbl.cmp .tip{float:right;margin:1px 0 0 10px;vertical-align:0}
+.v4 .tbl.cmp tbody td{position:relative}
+.v4 .tbl.cmp tbody td .tip::after{left:auto;right:10px}
