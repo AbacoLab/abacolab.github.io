@@ -429,3 +429,7 @@ body.v4{--glass:rgba(27,29,34,.76);--card:rgba(34,37,43,.86);--deep:rgba(23,25,2
 .v4main .frame .vctl .is-on .on{display:inline}
 /* the first panel of a page stands off the header (Gio, 23 December 2026) */
 .v4 main > .wrap.phero:first-child,.v4 main > .wrap.study:first-child{margin-top:clamp(20px,3.6vw,56px)}
+/* home: the scripts have a section of their own, before the study (Gio, 23 December 2026) */
+.v4main .head + .card.wide{margin-top:0;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px}
+.v4main .head + .card.wide .txt p:not(.date){font-size:18px;line-height:1.55}
+@media (max-width:700px){.v4main .head + .card.wide{grid-template-columns:minmax(0,1fr);gap:16px}}
