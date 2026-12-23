@@ -20,6 +20,28 @@
     });
   }
 
+  /* home: the signals and the screeners, one picture every two seconds, the name in use lit beside it (Gio, 23 December 2026:
+     «un carosello veloce»). It rests while hovered, out of sight, and with reduced motion */
+  var turn = document.querySelector('.turn');
+  if (turn && !still && 'IntersectionObserver' in window) {
+    var pics = [].slice.call(turn.querySelectorAll('img')), names = document.querySelectorAll('.turnnames i'), at = 0, tick = null, over = false, near = false;
+    var spin = function () {
+      clearInterval(tick);
+      if (over || !near) return;
+      tick = setInterval(function () {
+        var next = (at + 1) % pics.length;
+        if (!pics[next].complete || !pics[next].naturalWidth) return;      // a picture still on its way is waited for
+        pics[at].classList.remove('on'); names[at].classList.remove('on');
+        at = next;
+        pics[at].classList.add('on'); names[at].classList.add('on');
+      }, 2000);
+    };
+    var card = turn.closest('.card');
+    card.addEventListener('mouseenter', function () { over = true; spin(); });
+    card.addEventListener('mouseleave', function () { over = false; spin(); });
+    new IntersectionObserver(function (es) { near = es[es.length - 1].isIntersecting; spin(); }, { threshold: 0.2 }).observe(turn);
+  }
+
   /* the reel in the home's frame (Gio, 23 December 2026): plays muted while it is in sight, rests out of sight; a stop by hand
      stays a stop, and with reduced motion it waits for the button */
   var reel = document.getElementById('reel');
