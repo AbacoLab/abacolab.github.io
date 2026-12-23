@@ -42,30 +42,48 @@
     new IntersectionObserver(function (es) { near = es[es.length - 1].isIntersecting; spin(); }, { threshold: 0.2 }).observe(turn);
   }
 
-  /* the reel in the home's frame (Gio, 23 December 2026): plays muted while it is in sight, rests out of sight; a stop by hand
-     stays a stop, and with reduced motion it waits for the button */
+  /* the reel in the home (Gio, 23-24 December 2026): plays while it is in sight and rests out of sight; a click on it stops it and
+     starts it again, and a stop by hand stays a stop. The sound is wanted from the start: a browser refuses it before the visitor's
+     first gesture, so then it starts silent and the first click or key on the page turns the sound on. With reduced motion it waits */
   var reel = document.getElementById('reel');
   if (!reel) return;
-  var ctl = {}, held = still;
-  document.querySelectorAll('.vctl button').forEach(function (b) { ctl[b.getAttribute('data-v')] = b; });
+  var box = reel.parentNode, sound = box.querySelector('[data-v="sound"]'), full = box.querySelector('[data-v="full"]'), vol = box.querySelector('input');
+  var held = still, wanted = true;
+  reel.volume = +vol.value;
   function draw() {
-    ctl.play.classList.toggle('is-on', !reel.paused);
-    ctl.play.setAttribute('aria-label', reel.paused ? 'Play the video' : 'Pause the video');
-    ctl.sound.classList.toggle('is-on', !reel.muted);
-    ctl.sound.setAttribute('aria-label', reel.muted ? 'Turn the sound on' : 'Turn the sound off');
+    box.classList.toggle('paused', reel.paused);
+    sound.classList.toggle('is-on', !reel.muted);
+    sound.setAttribute('aria-label', reel.muted ? 'Turn the sound on' : 'Turn the sound off');
+    vol.value = reel.muted ? 0 : reel.volume;
   }
-  function play() { var p = reel.play(); if (p && p.catch) p.catch(draw); }
+  function play() {
+    reel.muted = !wanted;
+    var p = reel.play();
+    if (p && p.catch) p.catch(function (e) {
+      if (e.name === 'NotAllowedError' && !reel.muted) { reel.muted = true; reel.play().catch(draw); } else draw();
+    });
+  }
   function toggle() { held = !reel.paused; if (held) reel.pause(); else play(); }
-  ctl.play.addEventListener('click', toggle);
+  function voice(on) { wanted = on; reel.muted = !on; if (on && !reel.volume) reel.volume = 0.6; if (on && reel.paused) { held = false; play(); } }
+  function first(e) {                                         // the first gesture: the sound the browser had refused
+    if (e.target.closest && e.target.closest('a')) return;
+    document.removeEventListener('click', first, true); document.removeEventListener('keydown', first, true);
+    if (!wanted || reel.paused || !reel.muted) return;
+    reel.muted = false;
+    if (box.contains(e.target)) { e.stopPropagation(); e.preventDefault(); }   // on the video itself it is the sound, not a stop
+  }
+  document.addEventListener('click', first, true); document.addEventListener('keydown', first, true);
   reel.addEventListener('click', toggle);
-  ctl.sound.addEventListener('click', function () { reel.muted = !reel.muted; if (!reel.muted && reel.paused) { held = false; play(); } });
-  ctl.full.addEventListener('click', function () {
+  reel.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+  sound.addEventListener('click', function () { voice(reel.muted); });
+  vol.addEventListener('input', function () { var v = +vol.value; wanted = v > 0; reel.muted = !wanted; if (wanted) reel.volume = v; });
+  full.addEventListener('click', function () {
     if (reel.requestFullscreen) reel.requestFullscreen(); else if (reel.webkitEnterFullscreen) reel.webkitEnterFullscreen();
   });
   ['play', 'pause', 'volumechange'].forEach(function (e) { reel.addEventListener(e, draw); });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
-      if (es[es.length - 1].isIntersecting) { if (!held) play(); } else if (!document.fullscreenElement) reel.pause();
+      if (es[es.length - 1].isIntersecting) { if (!held && reel.paused) play(); } else if (!document.fullscreenElement) reel.pause();
     }, { threshold: 0.25 }).observe(reel);
   }
   draw();

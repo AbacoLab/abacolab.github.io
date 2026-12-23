@@ -40,39 +40,15 @@ body.v4{
 .v4main .b2:hover{background:rgba(255,255,255,.04)}
 
 /* hero */
-.v4main .v4hero{position:relative;padding-top:clamp(56px,9vw,120px);text-align:center;overflow:hidden}
+.v4main .v4hero{position:relative;padding-top:clamp(36px,4vw,56px);text-align:center;overflow:hidden}
 .v4main .v4hero::before{content:"";position:absolute;inset:-20% -10% auto;height:900px;pointer-events:none;
   background:radial-gradient(50% 40% at 50% 62%,rgba(224,124,78,.16),transparent 70%),radial-gradient(40% 30% at 50% 0,rgba(236,232,223,.05),transparent 70%)}
 .v4main .v4hero .wrap{position:relative}
-.v4main .chip{display:inline-flex;align-items:center;gap:10px;padding:6px 8px 6px 12px;border-radius:999px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:var(--muted);text-decoration:none}
-.v4main .chip i{width:7px;height:7px;border-radius:50%;background:var(--cu);box-shadow:0 0 0 3px rgba(224,124,78,.2)}
-.v4main .chip span{color:var(--fg)}
-.v4main .chip .ic{width:15px;height:15px;color:var(--muted)}
-.v4main .chip:hover{box-shadow:inset 0 0 0 1px var(--b3)}
-.v4main .v4hero h1{margin:28px auto 0;font-size:clamp(46px,8.4vw,112px);line-height:.98;max-width:12ch}
+.v4main .v4hero h1{margin:0 auto;font-size:clamp(46px,8.4vw,112px);line-height:.98;max-width:12ch}
 .v4main .v4hero h1 em{font-size:1.06em;letter-spacing:-.02em}
 .v4main .v4hero .sub{margin:24px auto 0;max-width:40em;font-size:clamp(17px,1.6vw,19px);color:var(--muted);text-wrap:balance}
 .v4main .v4hero .cta{margin-top:32px}
-.v4main .v4hero .fine{margin-top:14px;font:500 13px/1 var(--mono2);color:var(--dim)}
 
-/* the product, with tabs */
-.v4main .demo{margin-top:clamp(48px,7vw,88px);text-align:left}
-.v4main .tabs{display:flex;justify-content:center;gap:4px;margin:0 auto 18px;padding:4px;width:max-content;max-width:100%;overflow-x:auto;border-radius:999px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line);scrollbar-width:none}
-.v4main .tabs::-webkit-scrollbar{display:none}
-.v4main .tabs button{position:relative;flex:none;overflow:hidden;padding:9px 18px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:500 14.5px/1 var(--sans);cursor:pointer;transition:color .15s,background .15s}
-.v4main .tabs button:hover{color:var(--fg)}
-.v4main .tabs button[aria-selected="true"]{background:var(--card);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
-.v4main .tabs button i{position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:var(--cu);transform:scaleX(0);transform-origin:left}
-.v4main .tabs button[aria-selected="true"] i{animation:tabfill var(--tab-ms,7000ms) linear forwards}
-.v4main .demo.paused .tabs button i{animation-play-state:paused}
-.v4main .demo.still .tabs button i{display:none}
-@keyframes tabfill{to{transform:scaleX(1)}}
-@media (max-width:560px){.v4main .tabs{justify-content:flex-start;width:100%}.v4main .tabs button{padding:9px 14px}}
-.v4main .frame{position:relative;border-radius:18px;padding:0 6px 6px;background:linear-gradient(180deg,#24272d,#1a1c20);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 50px 100px -40px rgba(0,0,0,.9),0 0 120px -40px rgba(224,124,78,.25)}
-.v4main .frame .bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 10px}
-.v4main .frame .bar span{width:10px;height:10px;border-radius:50%;background:#3a3d44}
-.v4main .frame .bar b{margin:0 auto;padding:3px 14px;border-radius:6px;background:rgba(255,255,255,.04);font:500 12px/1.4 var(--mono2);color:var(--dim);transform:translateX(-24px)}
-@keyframes panein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 
 /* sections */
@@ -234,7 +210,6 @@ body.v4:has(main form[data-mock="home-status"], main form[data-mock="notes-statu
 .v4top .v4nav .audit i{animation:hlbreath 3.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.v4top .v4nav .audit i{animation:none}}
 /* home: the beta's chip is a status */
-.v4main p.chip{margin:0;cursor:default}
 /* HL Audit: the component phisys.app serves takes Phisys's colour tokens (abaco.css, dark), given here on its host and on
    the example charts of «Read past the profit» only */
 .v4 .hla-host,.v4 #counts .demo{--text:#ece8df;--text-2:#a8abb2;--text-3:#8d9099;--line:#33363e;--line-strong:#4a4f5a;--surface:#1b1d22;--raised:#2a2d34;
@@ -409,15 +384,6 @@ body.v4{--glass:rgba(27,29,34,.76);--card:rgba(34,37,43,.86);--deep:rgba(23,25,2
 /* scripts: the levels' pictures as wide as their column, above the text (Gio, 23 December 2026: they were 120 px) */
 .v4 .levels li{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0 28px;align-content:start}
 .v4 .levels li img{width:100%;border-radius:12px}
-/* the reel in the home's frame, its three buttons in the bar so that nothing covers the picture */
-.v4main .frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#1c1d21;cursor:pointer}
-.v4main .frame .vctl{position:absolute;top:3px;right:8px;display:flex;gap:2px}
-.v4main .frame .vctl button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer}
-.v4main .frame .vctl button:hover{color:var(--fg);background:rgba(255,255,255,.06)}
-.v4main .frame .vctl button:focus-visible{outline:2px solid var(--cu);outline-offset:-2px}
-.v4main .frame .vctl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.v4main .frame .vctl .on,.v4main .frame .vctl .is-on .off{display:none}
-.v4main .frame .vctl .is-on .on{display:inline}
 /* the first panel of a page stands off the header (Gio, 23 December 2026) */
 .v4 main > .wrap.phero:first-child,.v4 main > .wrap.study:first-child{margin-top:clamp(20px,3.6vw,56px)}
 /* home: the scripts have a section of their own, before the study (Gio, 23 December 2026) */
@@ -434,3 +400,24 @@ body.v4{--glass:rgba(27,29,34,.76);--card:rgba(34,37,43,.86);--deep:rgba(23,25,2
 /* the name of the script on the picture, left of the price scale */
 .v4main .turn .turnname{position:absolute;top:12px;right:calc(6.5% + 10px);padding:7px 14px;border-radius:999px;background:rgba(23,25,29,.86);box-shadow:inset 0 0 0 1px var(--cu-line);color:var(--fg);font:600 15px/1 var(--sans)}
 @media (max-width:700px){.v4main .turn .turnname{top:8px;padding:5px 10px;font-size:12.5px}}
+/* the reel in a panel like every other section's; sound and full screen on the picture, low on the left, while the pointer is on it
+   (Gio, 24 December 2026). Where there is no pointer to hover they stay in sight */
+.v4 main.v4main > .v4hero > .wrap + .reelpanel{margin-top:clamp(28px,3vw,44px)}
+.v4main .v4hero > .wrap:not(.wide){padding-block:0}
+.v4main .reelbox{position:relative;border-radius:14px;overflow:hidden;background:#1c1d21}
+.v4main .reelbox video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;cursor:pointer}
+.v4main .reelbox video:focus-visible{outline:2px solid var(--cu);outline-offset:-2px}
+.v4main .reelplay{position:absolute;inset:0;margin:auto;width:72px;height:72px;display:none;place-items:center;border-radius:50%;background:rgba(23,25,29,.78);box-shadow:inset 0 0 0 1px var(--cu-line);color:var(--fg);pointer-events:none}
+.v4main .reelplay svg{width:30px;height:30px;fill:currentColor;transform:translateX(2px)}
+.v4main .reelbox.paused .reelplay{display:grid}
+.v4main .vctl{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:999px;background:rgba(23,25,29,.86);box-shadow:inset 0 0 0 1px var(--line);transition:opacity .2s}
+.v4main .vctl button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:var(--fg);cursor:pointer}
+.v4main .vctl button:hover{background:rgba(255,255,255,.08)}
+.v4main .vctl button:focus-visible,.v4main .vctl input:focus-visible{outline:2px solid var(--cu);outline-offset:-2px}
+.v4main .vctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.v4main .vctl .on,.v4main .vctl .is-on .off{display:none}
+.v4main .vctl .is-on .on{display:inline}
+.v4main .vctl input{width:84px;height:20px;margin:0 6px 0 0;accent-color:var(--cu);cursor:pointer}
+@media (hover:hover){.v4main .vctl{opacity:0}.v4main .reelbox:hover .vctl,.v4main .vctl:focus-within{opacity:1}}
+@media (hover:none){.v4main .vctl input{display:none}}
+@media (max-width:640px){.v4main .vctl{left:8px;bottom:8px;padding:2px}.v4main .reelplay{width:56px;height:56px}}

@@ -106,7 +106,7 @@
     $('co-addr-row').hidden = !s.ref;
     $('co-pay').hidden = !paid || (s.ref && !s.refOk);
     $('co-go').hidden = paid && (!s.ref || s.refOk);
-    $('co-free').textContent = paid ? 'Check my referral' : 'Send my link';
+    $('co-free').textContent = paid ? 'Check my referral' : 'Join the beta';
     $('co-free-note').textContent = s.plan === 'apprentice' && !paid
       ? 'Your link to Phisys arrives by email. To open our scripts on TradingView, give us your username after, in the email or in Phisys › Settings.'
       : 'Your link to Phisys arrives by email. No card, nothing to cancel.';
