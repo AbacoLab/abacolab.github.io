@@ -20,25 +20,31 @@
     });
   }
 
-  /* the product's pictures, one at a time in the frame: no menu, each advances on its own every 7 s and rests while
-     hovered, out of sight, or when motion is reduced (Gio, 10 December 2026: «no micro menu») */
-  var demo = document.querySelector('.demo');
-  if (!demo) return;
-  var panes = [].slice.call(demo.querySelectorAll('.pane')), MS = 7000, timer = null, hover = false, seen = true, at = 0;
-  if (panes.length < 2) return;
-  function show(i) {
-    at = (i + panes.length) % panes.length;
-    panes.forEach(function (p, j) { p.hidden = j !== at; });
+  /* the reel in the home's frame (Gio, 23 December 2026): plays muted while it is in sight, rests out of sight; a stop by hand
+     stays a stop, and with reduced motion it waits for the button */
+  var reel = document.getElementById('reel');
+  if (!reel) return;
+  var ctl = {}, held = still;
+  document.querySelectorAll('.vctl button').forEach(function (b) { ctl[b.getAttribute('data-v')] = b; });
+  function draw() {
+    ctl.play.classList.toggle('is-on', !reel.paused);
+    ctl.play.setAttribute('aria-label', reel.paused ? 'Play the video' : 'Pause the video');
+    ctl.sound.classList.toggle('is-on', !reel.muted);
+    ctl.sound.setAttribute('aria-label', reel.muted ? 'Turn the sound on' : 'Turn the sound off');
   }
-  function run() {
-    clearTimeout(timer);
-    if (still || hover || !seen) return;
-    timer = setTimeout(function () { show(at + 1); run(); }, MS);
-  }
-  demo.addEventListener('mouseenter', function () { hover = true; run(); });
-  demo.addEventListener('mouseleave', function () { hover = false; run(); });
+  function play() { var p = reel.play(); if (p && p.catch) p.catch(draw); }
+  function toggle() { held = !reel.paused; if (held) reel.pause(); else play(); }
+  ctl.play.addEventListener('click', toggle);
+  reel.addEventListener('click', toggle);
+  ctl.sound.addEventListener('click', function () { reel.muted = !reel.muted; if (!reel.muted && reel.paused) { held = false; play(); } });
+  ctl.full.addEventListener('click', function () {
+    if (reel.requestFullscreen) reel.requestFullscreen(); else if (reel.webkitEnterFullscreen) reel.webkitEnterFullscreen();
+  });
+  ['play', 'pause', 'volumechange'].forEach(function (e) { reel.addEventListener(e, draw); });
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; run(); }).observe(demo);
+    new IntersectionObserver(function (es) {
+      if (es[es.length - 1].isIntersecting) { if (!held) play(); } else if (!document.fullscreenElement) reel.pause();
+    }, { threshold: 0.25 }).observe(reel);
   }
-  run();
+  draw();
 })();

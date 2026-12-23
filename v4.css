@@ -72,10 +72,6 @@ body.v4{
 .v4main .frame .bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 10px}
 .v4main .frame .bar span{width:10px;height:10px;border-radius:50%;background:#3a3d44}
 .v4main .frame .bar b{margin:0 auto;padding:3px 14px;border-radius:6px;background:rgba(255,255,255,.04);font:500 12px/1.4 var(--mono2);color:var(--dim);transform:translateX(-24px)}
-.v4main .pane{margin:0;position:relative}
-.v4main .pane img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;object-position:50% 50%;border-radius:12px;background:#1c1d21}
-.v4main .pane figcaption{margin:16px auto 10px;max-width:56em;padding:0 12px;text-align:center;font-size:15px;color:var(--muted)}
-.v4main .pane:not([hidden]){animation:panein .5s ease}
 @keyframes panein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* facts */
@@ -135,7 +131,7 @@ body.v4{
 .v4 .reveal{opacity:1}
 .v4.js-reveal .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .v4.js-reveal .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.v4.js-reveal .reveal{opacity:1;transform:none;transition:none}.v4main .pane:not([hidden]){animation:none}}
+@media (prefers-reduced-motion:reduce){.v4.js-reveal .reveal{opacity:1;transform:none;transition:none}}
 
 /* ===== site-wide: every page with the v4 header (the old components, re-typed) ===== */
 body.v4{
@@ -422,3 +418,14 @@ body.v4{--glass:rgba(27,29,34,.76);--card:rgba(34,37,43,.86);--deep:rgba(23,25,2
 /* scripts: the levels' pictures as wide as their column, above the text (Gio, 23 December 2026: they were 120 px) */
 .v4 .levels li{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0 28px;align-content:start}
 .v4 .levels li img{width:100%;border-radius:12px}
+/* the reel in the home's frame, its three buttons in the bar so that nothing covers the picture */
+.v4main .frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#1c1d21;cursor:pointer}
+.v4main .frame .vctl{position:absolute;top:3px;right:8px;display:flex;gap:2px}
+.v4main .frame .vctl button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer}
+.v4main .frame .vctl button:hover{color:var(--fg);background:rgba(255,255,255,.06)}
+.v4main .frame .vctl button:focus-visible{outline:2px solid var(--cu);outline-offset:-2px}
+.v4main .frame .vctl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.v4main .frame .vctl .on,.v4main .frame .vctl .is-on .off{display:none}
+.v4main .frame .vctl .is-on .on{display:inline}
+/* the first panel of a page stands off the header (Gio, 23 December 2026) */
+.v4 main > .wrap.phero:first-child,.v4 main > .wrap.study:first-child{margin-top:clamp(20px,3.6vw,56px)}
