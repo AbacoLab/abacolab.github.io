@@ -428,9 +428,5 @@ body.v4{--glass:rgba(27,29,34,.76);--card:rgba(34,37,43,.86);--deep:rgba(23,25,2
 .v4main .card .turn img{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .35s}
 .v4main .card .turn img.on{opacity:1}
 .v4main a.card:hover .turn img{transform:none}
-.v4main .turnnames{display:grid;gap:8px;margin-block:4px}
-.v4main .turnnames .tn{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:15.5px}
-.v4main .turnnames b{flex:0 0 84px;font-weight:500;color:var(--muted)}
-.v4main .turnnames i{font-style:normal;color:var(--dim);transition:color .35s}
-.v4main .turnnames i.on{color:var(--cu)}
-@media (max-width:700px){.v4main .turnnames .tn{gap:2px 14px}.v4main .turnnames b{flex-basis:100%}}
+.v4main .groups{display:grid;gap:12px;margin-block:4px 8px}
+.v4main .card.wide .groups p b{color:var(--fg);font-weight:600}
