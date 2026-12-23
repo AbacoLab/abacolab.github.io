@@ -24,7 +24,7 @@
      «un carosello veloce»). It rests while hovered, out of sight, and with reduced motion */
   var turn = document.querySelector('.turn');
   if (turn && !still && 'IntersectionObserver' in window) {
-    var pics = [].slice.call(turn.querySelectorAll('img')), at = 0, tick = null, over = false, near = false;
+    var pics = [].slice.call(turn.querySelectorAll('img')), label = turn.querySelector('.turnname'), at = 0, tick = null, over = false, near = false;
     var spin = function () {
       clearInterval(tick);
       if (over || !near) return;
@@ -33,7 +33,7 @@
         if (!pics[next].complete || !pics[next].naturalWidth) return;      // a picture still on its way is waited for
         pics[at].classList.remove('on');
         at = next;
-        pics[at].classList.add('on');
+        pics[at].classList.add('on'); label.textContent = pics[at].getAttribute('data-name');
       }, 2000);
     };
     var card = turn.closest('.card');
