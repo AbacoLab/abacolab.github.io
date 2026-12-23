@@ -412,3 +412,13 @@ body.v4{--glass:rgba(27,29,34,.76);--card:rgba(34,37,43,.86);--deep:rgba(23,25,2
 .v4 .tbl.cmp .tip{float:right;margin:1px 0 0 10px;vertical-align:0}
 .v4 .tbl.cmp tbody td{position:relative}
 .v4 .tbl.cmp tbody td .tip::after{left:auto;right:10px}
+
+/* scripts: the access (Free, Invite-only) sits in the card's corner, where «Coming soon» was (Gio, 23 December 2026); quiet, so
+   «Coming soon» stays the only copper one */
+.v4 .sbadge.acc{color:var(--muted);border-color:var(--line)}
+/* the home's hero has no panel behind it (Gio, 23 December 2026: «dalla home togli il riquadro dietro all'hero»): the one exception
+   to «every text on a ground» */
+.v4 main > .v4hero > .wrap:not(.wide){background:none;box-shadow:none}
+/* scripts: the levels' pictures as wide as their column, above the text (Gio, 23 December 2026: they were 120 px) */
+.v4 .levels li{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0 28px;align-content:start}
+.v4 .levels li img{width:100%;border-radius:12px}
