@@ -20,7 +20,7 @@
 <link rel="icon" href="abaco-mark-small.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css?v=202612091200">
-<link rel="stylesheet" href="v4.css?v=39">
+<link rel="stylesheet" href="v4.css?v=40">
 <script src="v4.js?v=22" defer></script>
 <script src="site.js?v=202612091700" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="2d7db150-33e6-42af-9956-b3b92285aff9" data-domains="abaco.phisys.app"></script>
@@ -82,6 +82,6 @@
   </div>
 </footer>
 <script>(function(){var m=document.getElementById('main'),b=[].slice.call(document.querySelectorAll('.ptabs [role=tab]')),H={tv:'tradingview',om:'openmarket',mmt:'mmt'};var N={tv:'TradingView',om:'OpenMarket',mmt:'MMT'},I=[].slice.call(document.querySelectorAll('img[data-om],img[data-mmt]'));I.forEach(function(i){i.setAttribute('data-tv',i.getAttribute('src'));i.setAttribute('data-tv-alt',i.alt)});function set(p,push){m.setAttribute('data-plat',p);[].forEach.call(document.querySelectorAll('.sshot.two.alt-on'),function(f){f.classList.remove('alt-on');[].forEach.call(f.querySelectorAll('.sswitch button'),function(y,j){y.setAttribute('aria-pressed',String(j===0))})});I.forEach(function(i){var s=i.getAttribute('data-'+p)||i.getAttribute('data-tv');if(i.getAttribute('src')!==s)i.setAttribute('src',s);i.alt=i.getAttribute('data-tv-alt').replace('TradingView',i.getAttribute('data-'+p)?N[p]:'TradingView').replace(/ a (MMT|OpenMarket)/,' an $1')});b.forEach(function(x){var on=x.getAttribute('data-plat')===p;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1});if(push)history.replaceState(null,'','#'+H[p])}b.forEach(function(x,i){x.addEventListener('click',function(){set(x.getAttribute('data-plat'),true)});x.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;var n=b[(i+d+b.length)%b.length];n.focus();n.click()})});function fromHash(){var h=location.hash.slice(1);for(var k in H)if(H[k]===h)return set(k,false)}fromHash();addEventListener('hashchange',fromHash)})()</script><script>document.querySelectorAll('.sshot.two').forEach(function(f){var b=f.querySelectorAll('.sswitch button');b.forEach(function(x,i){x.addEventListener('click',function(){f.classList.toggle('alt-on',i===1);b.forEach(function(y,j){y.setAttribute('aria-pressed',String(i===j))})})})})</script><script>fetch('https://phisys.app/tv/boosts.json').then(function(r){return r.json()}).then(function(j){if(!(j&&j.boosts>0))return;var p=document.querySelector('.boosts');p.querySelector('b').textContent=j.boosts.toLocaleString('en-US');p.hidden=false}).catch(function(){})</script>
-<script src="/sunflower.js?v=17" defer></script>
+<script src="/sunflower.js?v=18" defer></script>
 </body>
 </html>

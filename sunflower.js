@@ -37,7 +37,7 @@
   var SCROLL_TURN = 32000, EASE = 0.08, FPS = 30;
   var DEPTH = 0.2;                                    // the share of the scroll the whole field follows
   var RUN_RATE = 5, RUN_LEN = 8, RUN_GAP = 600;       // the copper pulse: beads a second, beads long, ms between runs
-  var GREY = 0.55;                                   // the greys, dark and light, under the copper (Gio, 4 Dec: darker twice, then «a touch» more)
+  var GREY = 0.36;                                   // the greys, dark and light, under the copper (Gio, 4 Dec: darker twice, then «a touch» more; 24 Dec: darker again, from 0.55)
   var FLOW_MS = 1500, FLOW_W = 1.4;                   // the light greys: ms to glide one bead round, beads the light spans
   var runArm = 88, runStart = 0;                      // the branch the copper runs on (the login's first), and since when
   var INK = { s: '#3d4048', m: '#6a6e77', c: '#e07c4e' };
@@ -115,7 +115,7 @@
   }
 
   function bead(groups, kind, a, x, y, R) {   // one path per colour and alpha step: few fills a frame
-    var key = kind + Math.round(a * 40), g = groups[key] || (groups[key] = { c: kind, a: Math.round(a * 40) / 40, p: new Path2D() });
+    var key = kind + Math.round(a * 80), g = groups[key] || (groups[key] = { c: kind, a: Math.round(a * 80) / 80, p: new Path2D() });
     g.p.moveTo(x + R, y); g.p.arc(x, y, R, 0, 2 * Math.PI);
   }
 
