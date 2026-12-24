@@ -48,7 +48,7 @@
 <section class="wrap phero one">
   <div class="copy">
     <h1>Legal</h1>
-    <p class="lede">Terms, privacy, risk disclosure and disclaimer. Version of 1 December 2026.</p>
+    <p class="lede">Terms, privacy, risk disclosure and disclaimer. Version of 24 December 2026. If you accepted an earlier version, the changes apply to you from 24 January 2027.</p>
   </div>
 </section>
 
@@ -72,12 +72,12 @@
 <li>Your account can be open on one device at a time. A second device can take the place of the first.</li>
 <li>You choose your user name and password, and you keep them secret. You are responsible for activity under your credentials unless it results from our breach of security. Tell us at once if you suspect misuse.</li>
 <li>You may not share, lend, sell or pass on your licence or your account. A licence passed on is revoked (see “Suspension”).</li>
-<li>Your licence trades one Hyperliquid account at a time. You can change it from Settings › Account, twice within thirty days. In the Magister and Doctor plans it also trades subaccounts of that account, up to 3 and up to 10, one live Book per subaccount.</li>
+<li>Your licence trades one Hyperliquid account at a time. You can change it from Settings › Account, twice within thirty days. In the Adept, Magister and Doctor plans it also trades subaccounts of that account, up to 1, 3 and 10, each for one live Book or one live Copy.</li>
 <li>On request, the executor can also trade on Binance or Bybit if you live outside the EU, or on Kraken or OKX if you live inside it. It is free with an account opened through our referral link, or €55 a month with an account not opened through our referral link; in the Doctor plan it is included. Here too your licence trades one account per exchange at a time, and we help you install the executor for it before it goes live. We never ask for or receive your exchange keys, your passwords or access to your account: you create the keys and enter them yourself.</li>
 </ul>
 <h3>5. Plans and prices</h3>
 <p>The plans, what each includes and their prices are those shown on the pricing page on the day you subscribe. Prices are in euro.</p>
-<p>Features marked "coming soon" are not part of what you buy until they are released; we do not promise a date. A yearly plan costs eleven times the monthly price. If you opened your exchange account through our referral link and give us the address you opened it with, every plan costs 15% less for as long as you keep subscribing; we check it before applying the discount.</p>
+<p>Features marked "coming soon", or said to come later, are not part of what you buy until they are released; we do not promise a date. A yearly plan costs eleven times the monthly price. If you opened your exchange account through our referral link and give us the address you opened it with, every plan costs 15% less for as long as you keep subscribing; we check it before applying the discount.</p>
 <p>Beta and free plans are offered as they are and may change, be limited (including live trading capped at $1,000 per position) or end at any time. Discounts apply only as stated when granted, to active testers as we define them, and create no right to future prices.</p>
 <p>We may change prices for future periods with 30 days’ notice; the new price applies from your next renewal unless you cancel before it.</p>
 <h3>6. Paying</h3>
@@ -88,7 +88,7 @@
 <p>Phisys starts at once, at your express request. To make it, at checkout you tick this box: “I ask to start Phisys now.” Without that box the service does not start. If you withdraw, you pay only for the days used, in proportion to the price of the period; we refund the rest within 14 days, by card to the card you used, in USDC to the address you paid from at the euro amount due, converted at the rate of the day of the refund.</p>
 <p>Outside the right of withdrawal and the cases in these terms, payments are not refundable. If you open a chargeback for a valid payment, we may suspend your licence until it is resolved.</p>
 <h3>8. Cancelling and the end of a plan</h3>
-<p>You can cancel any day; the plan stays active until the end of the period you paid. When a plan ends or a licence is revoked, your executor stops and no new position can be opened through Phisys. Stops and targets already on the exchange stay there, as orders of your own account; from then on you manage or close those positions yourself. Your strategies stay yours, as files.</p>
+<p>You can cancel any day; the plan stays active until the end of the period you paid. When a plan ends or a licence is revoked, no new position can be opened through Phisys. Positions already open stay managed until they close: stops and targets stay on the exchange, as orders of your own account, and your executor goes on watching them, within the limits of “Executor and exchanges”. You can manage or close them yourself at any time. Your strategies stay yours, as files.</p>
 <h3>9. Market data</h3>
 <p>The price history in Phisys stays on our server and is served to your browser in pieces, for the charts and tests you run in Phisys. The source of each series is stated in Phisys.</p>
 <p>The data are part of the software, not a product of their own: you may not copy them out of Phisys in bulk, resell them or pass them on to others.</p>
@@ -113,12 +113,13 @@
 <p>Trading can lose the whole capital in the account. Tests do not guarantee future results. See the <a href="#risk">Risk disclosure</a>.</p>
 <h3>14. The software and its content</h3>
 <p>We give you a personal, non-exclusive, non-transferable licence to use Phisys for the duration of your plan. You may not copy, resell, share access to, decompile or reverse engineer Phisys, its modules, its strategy sets or its data, except where the law allows it. The strategies and settings you create are yours; the strategy sets, indicators and data we provide stay ours.</p>
-<p>Our TradingView indicators and scripts are invite-only: access is personal and may be removed if it is shared or misused. TradingView's own terms also apply.</p>
+<p>Some of our scripts on TradingView are open source or free to use, under the terms shown on each. The others are invite-only: access is personal and may be removed if it is shared or misused. TradingView's own terms also apply.</p>
 <p>You may not scrape Phisys or use it, its outputs, sets or data to train or build AI models or competing products.</p>
 <p>If you send suggestions, we may use them freely, without obligation to you.</p>
 <h3>15. Assistant and Check Point</h3>
 <p>The assistant turns a rule you describe in words into a strategy file built from Phisys's modules, and drafts indicators and signals with you. A draft is a starting point, not advice: its drafts can be wrong, so you load it, test it and decide. Assistant output is generated automatically and may be wrong or incomplete; we are not liable for losses from using it untested.</p>
-<p>It works with your own Claude API key from Anthropic, which you put in Settings › Account. We store your key encrypted, with reasonable security measures; revoke it at Anthropic if you suspect misuse. You can remove it at any time. Your words are sent to Anthropic with the assistant's instructions; Anthropic's own terms apply to that use, and its cost is charged to your key.</p>
+<p>The assistant is included in every plan. It runs on Workers AI in your own Cloudflare account, within the free daily allowance Cloudflare sets; your words are sent there, and Cloudflare's own terms apply.</p>
+<p>If you prefer, you can add your own Claude API key from Anthropic in Settings › AI. We store your key encrypted, with reasonable security measures; revoke it at Anthropic if you suspect misuse. You can remove it at any time. With your key, your words are sent to Anthropic with the assistant's instructions; Anthropic's own terms apply to that use, and its cost is charged to your key.</p>
 <p>Check Point reads a trade you have drawn against risk, technicals, positioning, fundamentals and events, and shows what those data say. It is a reading of data, not a recommendation: it does not tell you to buy, sell or wait, and the decision is yours.</p>
 <h3>16. Liability</h3>
 <p>Software can contain errors that cause orders to be wrong, duplicated, late or missing. Before going live you test every setup and check the orders and positions on the exchange; you remain responsible for what your account holds.</p>
@@ -148,7 +149,7 @@
 <li><b>Payment data</b>: card payments are handled by Stripe, which sees your card; we receive the payment status, the amount and the country of the card. For USDC payments we receive the sending address, the amount and the transaction, which are public on the blockchain (contract and legal obligation).</li>
 <li><b>Account</b>: your user name, a hash of your password (never the password), the email your licence was issued to, and the devices that open your account, to apply the limit of one at a time (contract).</li>
 <li><b>Your work</b>: the strategies, experiments and results you make in Phisys are backed up to our server to help you keep them. The copy is not encrypted, so that we can keep the software safe and investigate faults you report; we do not publish, sell or trade on it (contract and legitimate interest).</li>
-<li>Your Anthropic key, if you use the assistant: stored encrypted on our server, with reasonable security measures, and used only to send your words to Anthropic for the assistant (contract).</li>
+<li>Your Anthropic key, if you add one: stored encrypted on our server, with reasonable security measures, and used only to send your words to Anthropic for the assistant (contract).</li>
 <li>Messages you send us (contract or legitimate interest).</li>
 <li><b>Telegram</b>: if you connect Phisys to Telegram, the chat identifier needed to send you alerts (contract).</li>
 </ul>
@@ -157,7 +158,7 @@
 <h3>4. Who else receives data</h3>
 <ul>
 <li>Stripe, for card payments.</li>
-<li>Cloudflare, which receives mail for phisys.app and forwards it to our inbox.</li>
+<li>Cloudflare, which receives mail for phisys.app and forwards it to our inbox, and which runs the assistant in your own Cloudflare account when you add no Claude key.</li>
 <li>Google, for our email (Gmail). The fonts of this site are served from this site, not from Google.</li>
 <li>GitHub, which hosts this site and keeps technical logs of visits.</li>
 <li>Umami, which counts visits for us without cookies and without storing your IP address: we see pages viewed, the country, the browser and the kind of device, in aggregate (legitimate interest).</li>
@@ -167,7 +168,7 @@
 <li>open.er-api.com and frankfurter.dev, which give the exchange rate at checkout.</li>
 <li>Hyperliquid, Arbitrum and Base nodes, when you pay in USDC or connect your wallet.</li>
 <li>Telegram, if you connect it.</li>
-<li><b>Anthropic, if you use the assistant</b>: it receives your words and the assistant's instructions.</li>
+<li><b>Anthropic, if you add your own Claude key</b>: it receives your words and the assistant's instructions.</li>
 </ul>
 <p>Some of these providers are outside the European Union, mainly in the United States. Transfers rely on the EU–US Data Privacy Framework or on the standard contractual clauses.</p>
 <h3>5. How long we keep it</h3>
