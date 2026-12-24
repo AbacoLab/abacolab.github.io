@@ -6,11 +6,11 @@
 
   var MAIL = atob('YWJhY29AcGhpc3lzLmFwcA==');  // never whole in the files: harvesters read them
   var PLANS = {
-    novice: { name: 'Novice', m: 0, y: 0 },
-    apprentice: { name: 'Apprentice', m: 21, y: 231 },
-    adept: { name: 'Adept', m: 34, y: 374 },
-    magister: { name: 'Magister', m: 55, y: 605 },
-    doctor: { name: 'Doctor', m: 89, y: 979 }
+    novice: { name: 'Novice', m: 0, y: 0, what: 'Manual trading and paper, alerts, the journal, Check Point and the assistant' },
+    apprentice: { name: 'Apprentice', m: 21, y: 231, what: 'Our invite-only scripts on TradingView: indicators, screeners and Albedo. Automate them with Novice, which is free' },
+    adept: { name: 'Adept', m: 34, y: 374, what: 'Walk-forward, the Lab and a live Book of 10 setups, on crypto, metals, energy and indices' },
+    magister: { name: 'Magister', m: 55, y: 605, what: 'Every asset, nearly 300, Books of 15 setups and up to 3 subaccounts' },
+    doctor: { name: 'Doctor', m: 89, y: 979, what: 'Books without limits, up to 10 subaccounts, every venue and Investments' }
   };
   // Native USDC (Circle) on each network; the euro price is converted at the rate of the day.
   var NETS = {
@@ -90,10 +90,10 @@
     var s = state(), paid = !free(s.plan), c = cfg();
     var price = euro(s.p.m) + ' a month, or ' + euro(s.p.y) + ' for 12 months, one month free';
     $('co-title').textContent = 'Begin ' + s.p.name;
-    $('co-lede').textContent = s.plan === 'novice' ? 'Free, for good: the chart, orders through your executor, paper, alerts, the journal and the assistant'
-      : !paid ? 'Free for a year if you sign up by 31 January: everything in Novice, and our invite-only scripts on TradingView'
+    $('co-lede').textContent = s.plan === 'novice' ? s.p.what + '. Free, for good'
+      : !paid ? s.p.what + '. Free for a year if you sign up by 31 January'
       : s.refOk ? '15% off for life with referral: ' + euro(off(s.p.m)) + ' a month, or ' + euro(off(s.p.y)) + ' for 12 months'
-      : s.ref ? 'Referral: 15% off every plan, for as long as you subscribe. Check your address first' : price;
+      : s.ref ? 'Referral: 15% off every plan, for as long as you subscribe. Check your address first' : s.p.what + '. ' + price;
     document.querySelectorAll('#co-plan b[data-m]').forEach(function (b) {
       var k = b.parentNode.parentNode.querySelector('input').value;
       b.textContent = free(k) ? '€0' : b.getAttribute('data-' + s.bill);
@@ -106,11 +106,12 @@
     $('co-addr-row').hidden = !s.ref;
     $('co-pay').hidden = !paid || (s.ref && !s.refOk);
     $('co-go').hidden = paid && (!s.ref || s.refOk);
-    $('co-free').textContent = paid ? 'Check my referral' : 'Join the beta';
+    $('co-free').textContent = paid ? 'Check my referral' : 'Start free';
     $('co-free-note').textContent = s.plan === 'apprentice' && !paid
       ? 'Your link to Phisys arrives by email. To open our scripts on TradingView, give us your username after, in the email or in Phisys › Settings.'
       : 'Your link to Phisys arrives by email. No card, nothing to cancel.';
     $('co-free-note').hidden = paid;
+    $('co-free-legal').hidden = paid;
     $('co-usdc').textContent = s.cents !== null ? usdc(s.cents) : euro(s.eur) + ' at the day’s rate';
     $('co-eur').textContent = euro(s.eur) + ' for ' + months(s.months) + ', total to pay';
     var rt = $('co-rate');
